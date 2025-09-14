@@ -1,5 +1,5 @@
 // app/categories/[slug]/classement/page.tsx
-import ClientOfficialClassement from './ClientOfficialClassement';
+import ClientOfficialClassement from '../../../../ui/ClientOfficialClassement';
 
 import { getclassementsSortedByRating } from '@/lib/articles';
 import { fetchMyList } from '@/lib/myList';
