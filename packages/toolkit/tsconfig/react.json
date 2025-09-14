@@ -1,0 +1,12 @@
+{
+  "extends": "./base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "jsx": "react-jsx",
+    "moduleDetection": "force",
+    "noUncheckedSideEffectImports": true,
+    "useDefineForClassFields": true,
+    "verbatimModuleSyntax": true
+  }
+}

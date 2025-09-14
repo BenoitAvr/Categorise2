@@ -1,0 +1,22 @@
+{
+    "Component": {
+        "prefix": "component",
+        "body": [
+            "interface Props {}",
+            "",
+            "export function $1(props: Props) {",
+            "\treturn (",
+            "\t\t<$2>$3</$2>",
+            "\t)",
+            "}",
+        ],
+        "description": "Standard component creation"
+    },
+    "Export": {
+        "prefix": "export",
+        "body": [
+            "export * from './$1';",
+        ],
+        "description": "Standard export"
+    },
+}
