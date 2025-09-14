@@ -3,7 +3,7 @@
 // app/categories/[slug]/classement/ClientOfficialClassement.tsx
 import { useEffect, useState, useTransition } from 'react';
 import ArticleClassementCard from '@/components/Ranking/articleClassementCard';
-import { articleClassement, articleClassementInMyList } from '@/app/types';
+import { articleClassement, articleClassementInMyList } from '@/types/types';
 import Modal from '@/components/MyList/Modal';
 import MyListModalContent from '@/components/MyList/MyListModalContent';
 import { ReorderMyList } from '@/components/Ranking/actions';

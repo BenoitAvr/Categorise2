@@ -1,7 +1,7 @@
 // components/UnrankedSection.tsx
 import React from 'react';
 import Image from 'next/image';
-import { articleClassementInMyList } from '@/app/types';
+import { articleClassementInMyList } from '@/types/types';
 
 interface UnrankedSectionProps {
   unrankedArticles: articleClassementInMyList[];

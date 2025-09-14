@@ -3,7 +3,7 @@
 import prisma from './db/db';
 
 import { unstable_cache, revalidatePath } from 'next/cache';
-import { Category, CategoryTreeItem } from '@/app/types';
+import { Category, CategoryTreeItem } from '@/types/types';
 import { slugify } from '@/utils/slugify';
 
 // Cache optimisé pour les catégories avec typage strict

@@ -1,6 +1,6 @@
 // components/ListManager.tsx
 import React from 'react';
-import { articleClassementInMyList } from '@/app/types';
+import { articleClassementInMyList } from '@/types/types';
 
 interface ListManagerProps {
   myList: articleClassementInMyList[];

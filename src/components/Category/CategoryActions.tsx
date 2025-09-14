@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import ClientCategoryTree from '@/components/ui/ClientCategoryTree';
-import { CategoryTreeItem } from '@/app/types';
+import ClientCategoryTree from '@/ui/ClientCategoryTree';
+import { CategoryTreeItem } from '@/types/types';
 import CreateCategoryForm from './CreateCategoryForm';
 import DeleteCategoryDialog from './DeleteCategoryDialog';
 import { Session } from 'next-auth';

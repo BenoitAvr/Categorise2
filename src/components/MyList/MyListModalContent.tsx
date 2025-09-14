@@ -4,7 +4,7 @@ import { TierListView } from './TierListView';
 import { UniqueRankingView } from './UniqueRankingView';
 import { UnrankedSection } from './UnrankedSection';
 import { ListManager } from './ListManager';
-import { articleClassementInMyList } from '@/app/types';
+import { articleClassementInMyList } from '@/types/types';
 
 interface MyListModalContentProps {
   myList: articleClassementInMyList[];

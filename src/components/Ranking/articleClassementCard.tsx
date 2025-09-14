@@ -1,6 +1,6 @@
 // components/Ranking/ArticleClassementCard.tsx
 import { Star, Heart, Plus, ChevronDown, ChevronUp, List, Trash2, Trophy, Tag } from 'lucide-react';
-import { articleClassement } from '@/app/types';
+import { articleClassement } from '@/types/types';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
 

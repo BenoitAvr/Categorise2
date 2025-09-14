@@ -1,6 +1,6 @@
 import { signUp } from "@/lib/actions";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button } from "@/ui/button";
+import { Input } from "@/ui/input";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { GoogleSignIn } from "@/components/google-sign-in";

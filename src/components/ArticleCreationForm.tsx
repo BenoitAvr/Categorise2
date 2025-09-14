@@ -5,7 +5,7 @@ import { useFormStatus } from 'react-dom';
 import { createArticle, type ActionState } from '@/lib/article.server';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ARTICLE_TYPES, ContentSection } from '@/app/types';
+import { ARTICLE_TYPES, ContentSection } from '@/types/types';
 import LexicalEditor from '@/components/LexicalEditor';
 import { useLexicalEditor } from '@/hooks/useLexicalEditor';
 

@@ -1,9 +1,9 @@
 // app/lib/articles.ts
 import prisma from './db/db';
-import { articleClassement, Article, Comment } from '@/app/types';
+import { articleClassement, Article, Comment } from '@/types/types';
 
 import { z } from 'zod';
-import { ContentSection } from '@/app/types';
+import { ContentSection } from '@/types/types';
 
 
 export const BaseSchema = z.object({

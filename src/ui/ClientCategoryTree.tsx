@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { FolderIcon, ChevronRightIcon, ChevronDownIcon } from 'lucide-react';
-import { CategoryTreeItem } from '@/app/types';
+import { CategoryTreeItem } from '@/types/types';
 import CategoryActionButtons from './CategoryActionButtons';
 import CategoryEditForm from './CategoryEditForm';
 
@@ -76,7 +76,7 @@ const ClientCategoryTree: React.FC<CategoryTreeProps> = ({
                             />
                         ) : (
                             <>
-                                <Link href={`/categories/${category.slug}`} className="text-sm hover:text-blue-500 flex-1">
+                                <Link href={`/categories/${category.slug}/forum`} className="text-sm hover:text-blue-500 flex-1">
                                     {category.name}
                                 </Link>
 

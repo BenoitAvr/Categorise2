@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import CommentForm from './CommentForm';
-import { Comment } from '@/app/types';
+import { Comment } from '@/types/types';
 
 interface CommentThreadProps {
     comment: Comment;

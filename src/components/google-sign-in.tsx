@@ -1,6 +1,6 @@
 import { signIn } from "@/auth";
-import { Button } from "@/components/ui/button";
-import { Google } from "@/components/ui/google";
+import { Button } from "@/ui/button";
+import { Google } from "@/utils/google";
 
 const GoogleSignIn = () => {
   return (

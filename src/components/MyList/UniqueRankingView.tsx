@@ -1,6 +1,6 @@
 import React from 'react';
 import { MovieCard } from './MovieCard';
-import { articleClassementInMyList } from '@/app/types';
+import { articleClassementInMyList } from '@/types/types';
 
 interface UniqueRankingViewProps {
   maxRank: number;

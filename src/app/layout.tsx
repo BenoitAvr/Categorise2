@@ -1,9 +1,9 @@
 // app/layout.tsx
 import { Inter } from "next/font/google";
-import "./globals.css";
+import "../utils/globals.css";
 import SessionProviderWrapper from '../components/sessionWrapper';
-import Navbar from '@/components/ui/navbar';
-import Footer from './footer';
+import Navbar from '@/ui/navbar';
+import Footer from '../ui/footer';
 import SideBar from '@/components/Category/Sidebar';
 import { getSession } from '@/lib/session';
 

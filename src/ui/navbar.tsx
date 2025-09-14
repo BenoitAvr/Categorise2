@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { signOut } from '@/auth';
 import { Session } from 'next-auth';
 
-import '@/app/fontButterfly.css';
+import '@/utils/fontButterfly.css';
 
 // Composant LoginButton
 function LoginButton() {
