@@ -2,12 +2,12 @@ import type { JsonValue } from '@prisma/client/runtime/library';
 
 export interface Category {
   id: string;
-  name?: string | null | undefined;  // Changé de name à name?
-  slug?: string | null;  // Changé de name à slug
-  imageUrl?: string | null;  // Changé de imageUrl à imageUrl?
+  name?: string | null | undefined; // Changé de name à name?
+  slug?: string | null; // Changé de name à slug
+  imageUrl?: string | null; // Changé de imageUrl à imageUrl?
   description: string;
-  parentId?: string | null;  // Changé de parentId à parentCategory
-  parentCategory?: string | null;  // Changé de parentId à parentCategory
+  parentId?: string | null; // Changé de parentId à parentCategory
+  parentCategory?: string | null; // Changé de parentId à parentCategory
   createdAt?: Date;
   updatedAt?: Date;
   isActive?: boolean;
@@ -27,6 +27,17 @@ export interface Article {
   title?: string;
   content?: string | null;
   imageUrl?: string;
+  createdAt?: Date;
+  categoryId?: string;
+}
+
+export interface Tutorial {
+  id: string;
+  title?: string | null;
+  content?: string | null;
+  contentJson?: JsonValue | null;
+  level?: string | null;
+  imageUrl?: string | null;
   createdAt?: Date;
   categoryId?: string;
 }
@@ -76,10 +87,6 @@ export interface Comment {
   replies: Comment[]; // récursivité directe
 }
 
-export const ARTICLE_TYPES = [
-  'Classement',
-  'Forum',
-  'Apprentissage',
-] as const;
+export const ARTICLE_TYPES = ['Classement', 'Forum', 'Apprentissage'] as const;
 
-export type ContentSection = typeof ARTICLE_TYPES[number];
+export type ContentSection = (typeof ARTICLE_TYPES)[number];

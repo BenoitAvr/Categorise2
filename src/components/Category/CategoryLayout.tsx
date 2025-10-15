@@ -1,8 +1,8 @@
 'use client';
 
-import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import React from 'react';
 
 type SectionType = 'classement' | 'forum' | 'apprentissage' | 'media';
 
@@ -11,10 +11,7 @@ interface CategoryLayoutProps {
   categorySlug: string;
 }
 
-const CategoryLayout: React.FC<CategoryLayoutProps> = ({
-  children,
-  categorySlug
-}) => {
+const CategoryLayout: React.FC<CategoryLayoutProps> = ({ children, categorySlug }) => {
   const pathname = usePathname();
 
   const sections: SectionType[] = ['classement', 'forum', 'apprentissage', 'media'];
@@ -36,20 +33,21 @@ const CategoryLayout: React.FC<CategoryLayoutProps> = ({
   const activeSection = getActiveSection();
 
   return (
-    <div className="flex flex-1 h-full mt-4 justify-center">
+    <div className="mt-4 flex h-full flex-1 justify-center">
       <div className="relative">
-        <div className="w-[800px] ml-4">
+        <div className="ml-4 w-[800px]">
           <div className="container mx-auto px-4 py-8">
-            <h1 className="text-3xl font-bold mb-6">{categorySlug}</h1>
+            <h1 className="mb-6 text-3xl font-bold">{categorySlug}</h1>
 
-            <div className="flex mb-4 justify-between items-center">
+            <div className="mb-4 flex items-center justify-between">
               <div>
                 {sections.map((section) => (
                   <Link
                     key={section}
                     href={`/categories/${categorySlug}/${section}`}
-                    className={`mr-2 px-4 py-2 rounded-md inline-block ${activeSection === section ? 'bg-blue-400 text-white' : 'bg-gray-200'
-                      }`}
+                    className={`mr-2 inline-block rounded-md px-4 py-2 ${
+                      activeSection === section ? 'bg-blue-400 text-white' : 'bg-gray-200'
+                    }`}
                   >
                     {section.charAt(0).toUpperCase() + section.slice(1)}
                   </Link>
@@ -57,7 +55,7 @@ const CategoryLayout: React.FC<CategoryLayoutProps> = ({
               </div>
               <Link
                 href={`/categories/${categorySlug}/create-article`}
-                className="bg-blue-400 text-white font-bold py-2 px-4 rounded"
+                className="rounded bg-blue-400 px-4 py-2 font-bold text-white"
               >
                 Créer un article
               </Link>

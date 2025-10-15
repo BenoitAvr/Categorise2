@@ -1,18 +1,18 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import ClientCategoryTree from '@/ui/ClientCategoryTree';
+import { Session } from 'next-auth';
+import React, { useState, useEffect } from 'react';
 import { CategoryTreeItem } from '@/types/types';
+import ClientCategoryTree from '@/ui/ClientCategoryTree';
 import CreateCategoryForm from './CreateCategoryForm';
 import DeleteCategoryDialog from './DeleteCategoryDialog';
-import { Session } from 'next-auth';
 
 // --- FONCTION UTILITAIRE ---
 // Détermine l'état initial des catégories dépliées basé sur le pathname
 const getInitialExpandedState = (
   categories: CategoryTreeItem[],
-  pathname: string
+  pathname: string,
 ): { [key: string]: boolean } => {
   // Extraire le slug de la catégorie depuis le pathname
   const pathParts = pathname.split('/');
@@ -57,10 +57,7 @@ interface CategoryActionsProps {
 }
 
 // --- COMPOSANT ---
-export default function CategoryActions({
-  initialCategories,
-  session
-}: CategoryActionsProps) {
+export default function CategoryActions({ initialCategories, session }: CategoryActionsProps) {
   const pathname = usePathname();
 
   // L'état des catégories (pour les mises à jour comme la suppression/modification)
@@ -68,7 +65,7 @@ export default function CategoryActions({
 
   // L'état des catégories dépliées, initialisé avec notre nouvelle logique.
   const [expandedCategories, setExpandedCategories] = useState(() =>
-    getInitialExpandedState(initialCategories, pathname)
+    getInitialExpandedState(initialCategories, pathname),
   );
 
   // Autres états pour l'édition et la suppression
@@ -79,7 +76,8 @@ export default function CategoryActions({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Vérification des droits de l'utilisateur
-  const isOndrelat = session?.user?.name === "Ondrelat" || session?.user?.email === "ondrelat@example.com";
+  const isOndrelat =
+    session?.user?.name === 'Ondrelat' || session?.user?.email === 'ondrelat@example.com';
 
   // Extraire le slug de la catégorie actuelle depuis le pathname
   const getCurrentCategorySlug = (): string | undefined => {
@@ -101,7 +99,7 @@ export default function CategoryActions({
   const handleToggleExpand = (categoryId: string): void => {
     setExpandedCategories((prev: { [key: string]: boolean }) => ({
       ...prev,
-      [categoryId]: !prev[categoryId]
+      [categoryId]: !prev[categoryId],
     }));
   };
 
@@ -166,12 +164,8 @@ export default function CategoryActions({
   // --- Rendu du composant ---
   return (
     <div className="space-y-6">
-
       {/* Composant de création de catégorie */}
-      <CreateCategoryForm
-        isOndrelat={isOndrelat}
-        parentcategorySlug={currentCategorySlug}
-      />
+      <CreateCategoryForm isOndrelat={isOndrelat} parentcategorySlug={currentCategorySlug} />
 
       {/* Arbre des catégories */}
       <ClientCategoryTree
@@ -188,7 +182,7 @@ export default function CategoryActions({
 
       {/* Affichage d'erreur globale */}
       {errorMessage && (
-        <div className="p-3 bg-red-50 text-red-600 rounded-md border border-red-200 mt-4">
+        <div className="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-red-600">
           {errorMessage}
         </div>
       )}

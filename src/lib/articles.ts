@@ -1,10 +1,7 @@
 // app/lib/articles.ts
-import prisma from './db/db';
-import { articleClassement, Article, Comment } from '@/types/types';
-
 import { z } from 'zod';
-import { ContentSection } from '@/types/types';
-
+import { articleClassement, Article, Tutorial, Comment, ContentSection } from '@/types/types';
+import prisma from './db/db';
 
 export const BaseSchema = z.object({
   // Remove type from here if it's defined
@@ -15,7 +12,7 @@ export const BaseSchema = z.object({
 
 // Définir un schéma par type
 const ForumSchema = BaseSchema.extend({
-  title: z.string().min(3, "Le titre doit contenir au moins 3 caractères"),
+  title: z.string().min(3, 'Le titre doit contenir au moins 3 caractères'),
 });
 
 const ApprentissageSchema = BaseSchema.extend({
@@ -28,11 +25,10 @@ const ClassementSchema = BaseSchema.extend({
   title: z.literal(undefined), // empêche aussi "title"
 });
 
-const MediaSchema = BaseSchema.extend({
-});
+const MediaSchema = BaseSchema.extend({});
 
 const GenericSchema = BaseSchema.extend({
-  type: z.literal("Generic"), // Ajoute une valeur unique
+  type: z.literal('Generic'), // Ajoute une valeur unique
   title: z.literal(undefined),
 });
 
@@ -41,11 +37,10 @@ export const ArticleSchema = z.discriminatedUnion('type', [
   ApprentissageSchema.extend({ type: z.literal('Apprentissage') }),
   ClassementSchema.extend({ type: z.literal('Classement') }),
   MediaSchema.extend({ type: z.literal('Media') }),
-  GenericSchema.extend({ type: z.literal('Generic') })
+  GenericSchema.extend({ type: z.literal('Generic') }),
 ]);
 
 export type ArticleInput = z.infer<typeof ArticleSchema>;
-
 
 export async function getArticleClassementById(id: string) {
   const debutArticle = performance.now();
@@ -55,7 +50,7 @@ export async function getArticleClassementById(id: string) {
     const article = await prisma.articleClassement.findUnique({
       where: {
         id: id,
-      }
+      },
     });
 
     const finArticle = performance.now();
@@ -68,7 +63,7 @@ export async function getArticleClassementById(id: string) {
 
     return article;
   } catch (error) {
-    console.error('Erreur lors de la récupération de l\'article:', error);
+    console.error("Erreur lors de la récupération de l'article:", error);
     throw error;
   }
 }
@@ -77,15 +72,19 @@ export async function getArticleClassementById(id: string) {
 export async function getclassementsSortedByRating(
   categorySlug: string,
   ratingSource: string,
-  userId?: string
+  userId?: string,
 ): Promise<articleClassement[]> {
   const startTime = performance.now();
   const categoryDecode = decodeURIComponent(categorySlug);
-  const delimiter = (categoryDecode === "Film" || categoryDecode === "Série") ? 20000 : 10000;
+  const delimiter = categoryDecode === 'Film' || categoryDecode === 'Série' ? 20000 : 10000;
 
   try {
-    const userFields = userId ? ', acud.liked as "liked", acud.rating as "rating"' : ', NULL as "liked", NULL as "rating"';
-    const userJoin = userId ? 'LEFT JOIN "ArticleClassementUserData" acud ON ac.id = acud."articleId" AND acud."userId" = $4' : '';
+    const userFields = userId
+      ? ', acud.liked as "liked", acud.rating as "rating"'
+      : ', NULL as "liked", NULL as "rating"';
+    const userJoin = userId
+      ? 'LEFT JOIN "ArticleClassementUserData" acud ON ac.id = acud."articleId" AND acud."userId" = $4'
+      : '';
 
     const query = `
       SELECT ac.id, ac.tconst, ac."averageRatingIMDB", ac."numVotesIMDB", ac.titre_fr, ac.titre_en, ac.image_url, ac."createdAt"${userFields}
@@ -97,11 +96,13 @@ export async function getclassementsSortedByRating(
       ORDER BY ac."averageRatingIMDB" DESC LIMIT $3
     `;
 
-    const params = userId ? [delimiter, categoryDecode, 50, userId] : [delimiter, categoryDecode, 50];
+    const params = userId
+      ? [delimiter, categoryDecode, 50, userId]
+      : [delimiter, categoryDecode, 50];
 
     const rawResults = await prisma.$queryRawUnsafe<articleClassement[]>(query, ...params);
 
-    const films = rawResults.map(f => ({
+    const films = rawResults.map((f) => ({
       ...f,
       rankCategorise: null as number | null,
       scoreCategorise: null as number | null,
@@ -110,7 +111,9 @@ export async function getclassementsSortedByRating(
     }));
 
     if (process.env.NODE_ENV === 'development') {
-      console.log(`Films récupérés en ${performance.now() - startTime} ms - Count: ${films.length}`);
+      console.log(
+        `Films récupérés en ${performance.now() - startTime} ms - Count: ${films.length}`,
+      );
     }
 
     return films;
@@ -128,62 +131,62 @@ export async function getTutorialsByCategoryGroupedByLevel(categorySlug: string)
   const tutorials = await prisma.tutorial.findMany({
     where: {
       category: {
-        slug: decodedTitle
-      }
+        slug: decodedTitle,
+      },
     },
     select: {
       id: true,
       title: true,
       contentJson: true,
       level: true,
-      content: true
+      content: true,
     },
     orderBy: {
-      level: 'asc'
-    }
+      level: 'asc',
+    },
   });
 
   // Regrouper par levele
-  const grouped = tutorials.reduce((acc, tutorial) => {
-    const level = tutorial.level || 'UNDEFINED';
-    if (!acc[level]) acc[level] = [];
-    acc[level].push({
-      ...tutorial,
-      title: tutorial.title ?? 'Untitled', // ou undefined
-    });
-    return acc;
-  }, {} as Record<string, Article[]>);
+  const grouped = tutorials.reduce(
+    (acc, tutorial) => {
+      const level = tutorial.level || 'UNDEFINED';
+      if (!acc[level]) acc[level] = [];
+      acc[level].push({
+        ...tutorial,
+        title: tutorial.title ?? 'Untitled', // ou undefined
+      });
+      return acc;
+    },
+    {} as Record<string, Tutorial[]>,
+  );
 
   return grouped;
 }
 
-
-export async function getDiscussions(
-  categoryTitle: string,
-): Promise<Article[]> {
+export async function getDiscussions(categoryTitle: string): Promise<Article[]> {
   const categoryTitleDecode = decodeURIComponent(categoryTitle);
-  console.log("categoryTitle", categoryTitle);
+  console.log('categoryTitle', categoryTitle);
   try {
     const articles = await prisma.discussion.findMany({
       where: {
         category: {
-          slug: categoryTitleDecode
+          slug: categoryTitleDecode,
         },
       },
       select: {
         id: true,
         title: true,
         type: true,
-        createdAt: true
+        createdAt: true,
       },
       orderBy: {
-        createdAt: 'desc'
+        createdAt: 'desc',
       },
-      take: 20
+      take: 20,
     });
-    return articles.map(article => ({
+    return articles.map((article) => ({
       ...article,
-      title: article.title || 'Untitled' // Fallback for TypeScript
+      title: article.title || 'Untitled', // Fallback for TypeScript
     })) as Article[];
   } catch (error) {
     console.error(`Error fetching articles:`, error);
@@ -191,11 +194,9 @@ export async function getDiscussions(
   }
 }
 
-
-
 export async function getDiscussionWithComments(id: string) {
   const discussion = await prisma.discussion.findUnique({
-    where: { id }
+    where: { id },
   });
 
   if (!discussion) {
@@ -213,24 +214,24 @@ export async function getDiscussionWithComments(id: string) {
           id: true,
           name: true,
           email: true,
-        }
-      }
+        },
+      },
     },
     orderBy: {
-      createdAt: 'asc'
-    }
+      createdAt: 'asc',
+    },
   });
 
   const commentMap = new Map<string, Comment>();
   const rootComments: Comment[] = [];
 
   // Ajouter le champ replies manuellement
-  allComments.forEach(comment => {
+  allComments.forEach((comment) => {
     commentMap.set(comment.id, { ...comment, replies: [] });
   });
 
   // Organiser les commentaires en arbre
-  allComments.forEach(comment => {
+  allComments.forEach((comment) => {
     const commentWithReplies = commentMap.get(comment.id);
 
     if (commentWithReplies) {
@@ -247,7 +248,7 @@ export async function getDiscussionWithComments(id: string) {
 
   return {
     ...discussion,
-    comments: rootComments
+    comments: rootComments,
   };
 }
 
@@ -273,7 +274,6 @@ export async function likeArticle(articleId: string, liked: boolean, userId: str
 }
 
 export async function NoteArticle(articleId: string, rating: number, userId: string) {
-
   console.log('Note à enregistrer:', rating, typeof rating);
   const result = await prisma.articleClassementUserData.upsert({
     where: {
@@ -292,7 +292,7 @@ export async function NoteArticle(articleId: string, rating: number, userId: str
     },
   });
 
-  console.log("Résultat après upsert:", result);
+  console.log('Résultat après upsert:', result);
 
   console.log({
     userId,
@@ -309,7 +309,7 @@ export async function NoteArticle(articleId: string, rating: number, userId: str
 export async function getMissingArticleTypes(categorySlug: string): Promise<ContentSection[]> {
   const startTime = performance.now();
 
-  console.log("categorySlug", categorySlug);
+  console.log('categorySlug', categorySlug);
   // 1. On récupère l'ID de la catégorie. C'est très rapide.
   const category = await prisma.categories.findUnique({
     where: { slug: categorySlug },
@@ -322,11 +322,7 @@ export async function getMissingArticleTypes(categorySlug: string): Promise<Cont
   const categoryId = category.id;
 
   // 2. On lance les 3 comptages EN PARALLÈLE avec Promise.all
-  const [
-    articlesCount,
-    discussionsCount,
-    tutorialsCount
-  ] = await Promise.all([
+  const [articlesCount, discussionsCount, tutorialsCount] = await Promise.all([
     prisma.articleClassementCategory.count({ where: { categoryId: categoryId } }),
     prisma.discussion.count({ where: { categoryId: categoryId } }),
     prisma.tutorial.count({ where: { categoryId: categoryId } }),
@@ -339,7 +335,9 @@ export async function getMissingArticleTypes(categorySlug: string): Promise<Cont
   if (tutorialsCount === 0) typesManquants.push('Apprentissage');
 
   const executionTime = performance.now() - startTime;
-  console.log(`getMissingArticleTypes (OPTIMISÉ) - Temps d'exécution: ${executionTime.toFixed(2)}ms`);
+  console.log(
+    `getMissingArticleTypes (OPTIMISÉ) - Temps d'exécution: ${executionTime.toFixed(2)}ms`,
+  );
 
   return typesManquants;
 }
