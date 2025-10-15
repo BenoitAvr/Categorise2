@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import React from 'react';
+import { useSectionContext } from '@/contexts/SectionContext';
 import { CategoryTreeItem } from '@/types/types';
 import CategoryActionButtons from './CategoryActionButtons';
 import CategoryEditForm from './CategoryEditForm';
@@ -31,6 +32,22 @@ const ClientCategoryTree: React.FC<CategoryTreeProps> = ({
   onSaveEdit,
   onDelete,
 }) => {
+  const { activeSection } = useSectionContext();
+
+  // Mapper la section vers le nom de la route
+  const getSectionRoute = (section: string) => {
+    switch (section) {
+      case 'apprendre':
+        return 'apprentissage';
+      case 'classement':
+        return 'classement';
+      case 'forum':
+        return 'forum';
+      default:
+        return 'apprentissage';
+    }
+  };
+
   const handleEdit = (e: React.MouseEvent, categoryId: string) => {
     e.preventDefault();
     e.stopPropagation();
@@ -86,7 +103,7 @@ const ClientCategoryTree: React.FC<CategoryTreeProps> = ({
             ) : (
               <div className="group flex flex-1 items-center">
                 <Link
-                  href={`/categories/${category.slug}/apprentissage`}
+                  href={`/categories/${category.slug}/${getSectionRoute(activeSection)}`}
                   className={`flex flex-1 items-center gap-3 rounded-xl px-4 py-2.5 text-left transition-all duration-200 ${
                     category.subcategories.length === 0 ? 'ml-5' : ''
                   } ${
