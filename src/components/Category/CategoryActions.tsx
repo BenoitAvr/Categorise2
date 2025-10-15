@@ -163,7 +163,7 @@ export default function CategoryActions({ initialCategories, session }: Category
 
   // --- Rendu du composant ---
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Composant de création de catégorie */}
       <CreateCategoryForm isOndrelat={isOndrelat} parentcategorySlug={currentCategorySlug} />
 
@@ -182,7 +182,7 @@ export default function CategoryActions({ initialCategories, session }: Category
 
       {/* Affichage d'erreur globale */}
       {errorMessage && (
-        <div className="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-red-600">
+        <div className="mt-4 rounded-md border border-red-200/50 bg-red-900/20 p-3 text-red-400 backdrop-blur">
           {errorMessage}
         </div>
       )}

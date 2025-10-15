@@ -18,12 +18,14 @@ export default async function SideBar({ session }: SideBarProps) {
   const categories = await getCachedCategories();
 
   return (
-    // 2. Le conteneur principal reste un composant serveur
-    <div className="h-full w-64 overflow-y-auto border-r bg-gray-50 p-4">
-      <h2 className="mb-4 text-xl font-semibold">Catégories</h2>
+    // 2. Nouveau design moderne avec le conteneur stylé
+    <aside className="w-72 flex-shrink-0">
+      <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-slate-700/50 bg-slate-800/50 p-4 shadow-xl backdrop-blur-lg">
+        <h3 className="mb-4 px-2 text-lg font-bold text-white">📑 Catégories</h3>
 
-      {/* 3. On délègue toute la partie interactive au Client Component */}
-      <CategoryActions session={session} initialCategories={categories} />
-    </div>
+        {/* 3. On délègue toute la partie interactive au CategoryActions existant */}
+        <CategoryActions session={session} initialCategories={categories} />
+      </div>
+    </aside>
   );
 }
