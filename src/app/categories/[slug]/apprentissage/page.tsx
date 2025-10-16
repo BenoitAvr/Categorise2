@@ -1,17 +1,19 @@
 // app/categories/[name]/apprentissage/page.tsx
 import React from 'react';
+import ContentWrapper from '@/components/ContentWrapper';
 import { getTutorialsByCategoryGroupedByLevel } from '@/lib/articles';
 import TutorialTabs from './TutorialTabs';
 
 export default async function ApprentissagePage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const categorySlug = decodeURIComponent(resolvedParams.slug);
+  const categoryName =
+    categorySlug.charAt(0).toUpperCase() + categorySlug.slice(1).replace(/-/g, ' ');
   const tutorialsByLevel = await getTutorialsByCategoryGroupedByLevel(categorySlug);
 
   return (
-    <div className="mt-6">
-      <h1 className="mb-4 text-2xl font-bold">Ressources d&apos;apprentissage</h1>
+    <ContentWrapper title={`${categoryName} - Ressources d'apprentissage`}>
       <TutorialTabs tutorialsByLevel={tutorialsByLevel} />
-    </div>
+    </ContentWrapper>
   );
 }

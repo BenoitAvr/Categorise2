@@ -15,13 +15,15 @@ export default function TutorialTabs({
 
   return (
     <div>
-      <div className="mb-4 flex gap-2">
+      <div className="mb-6 flex gap-2">
         {levels.map((level) => (
           <button
             key={level}
             onClick={() => setActiveLevel(level)}
-            className={`rounded border px-3 py-1 ${
-              level === activeLevel ? 'bg-blue-600 text-white' : 'bg-gray-200'
+            className={`rounded-xl px-4 py-2 font-medium transition-all duration-200 ${
+              level === activeLevel
+                ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/30'
+                : 'border border-slate-600/30 bg-slate-700/30 text-slate-300 hover:bg-slate-700/50 hover:text-white'
             }`}
           >
             {level}
@@ -30,12 +32,18 @@ export default function TutorialTabs({
       </div>
 
       {tutorials.length === 0 ? (
-        <p>Aucun tutoriel disponible pour ce niveau.</p>
+        <div className="py-8 text-center">
+          <div className="mb-4 text-4xl">📚</div>
+          <p className="text-slate-300">Aucun tutoriel disponible pour ce niveau.</p>
+        </div>
       ) : (
         <div className="space-y-6">
           {tutorials.map((tuto) => (
-            <article key={tuto.id} className="rounded-lg border bg-white p-4 shadow-sm">
-              <div className="prose mt-2">{tuto.content}</div>
+            <article
+              key={tuto.id}
+              className="rounded-xl border border-slate-600/30 bg-slate-700/30 p-6 shadow-xl backdrop-blur-lg transition-all duration-200 hover:bg-slate-700/50"
+            >
+              <div className="prose prose-invert max-w-none text-slate-300">{tuto.content}</div>
             </article>
           ))}
         </div>

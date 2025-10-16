@@ -1,9 +1,9 @@
 // app/layout.tsx
 import { Inter } from 'next/font/google';
 import '../utils/globals.css';
+import AppContent from '@/components/AppContent';
 import { getSession } from '@/lib/session';
 import SessionProviderWrapper from '../components/sessionWrapper';
-import AppContent from '@/components/AppContent';
 
 const inter = Inter({ subsets: ['latin'] });
 
