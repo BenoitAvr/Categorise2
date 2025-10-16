@@ -44,7 +44,7 @@ const TabButton = ({
   </button>
 );
 
-export default function ClientOfficialClassement({
+export default function PageClassementContent({
   OfficialClassement,
   categorySlug,
   initialRatingSource,

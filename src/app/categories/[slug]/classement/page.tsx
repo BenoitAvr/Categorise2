@@ -3,7 +3,7 @@ import ContentWrapper from '@/components/ContentWrapper';
 import { getclassementsSortedByRating } from '@/lib/articles';
 import { fetchMyList } from '@/lib/myList';
 import { getSession } from '@/lib/session';
-import ClientOfficialClassement from '../../../../ui/ClientOfficialClassement';
+import PageClassementContent from './PageClassementContent';
 
 export default async function ClassementPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
@@ -24,13 +24,11 @@ export default async function ClassementPage({ params }: { params: Promise<{ slu
 
   return (
     <div className="-mt-6">
-      {' '}
       {/* Compensation pour le layout parent */}
       <ContentWrapper title={`${categoryName} - Classement`}>
         <div className="-m-8">
-          {' '}
           {/* Retirer les paddings internes pour le composant client */}
-          <ClientOfficialClassement
+          <PageClassementContent
             categorySlug={categorySlug}
             OfficialClassement={officialClassement}
             initialRatingSource={ratingSource}

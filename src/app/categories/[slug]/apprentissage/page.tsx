@@ -2,7 +2,7 @@
 import React from 'react';
 import ContentWrapper from '@/components/ContentWrapper';
 import { getTutorialsByCategoryGroupedByLevel } from '@/lib/articles';
-import TutorialTabs from './TutorialTabs';
+import PageApprentissageContent from './PageApprentissageContent';
 
 export default async function ApprentissagePage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
@@ -13,7 +13,7 @@ export default async function ApprentissagePage({ params }: { params: Promise<{ 
 
   return (
     <ContentWrapper title={`${categoryName} - Ressources d'apprentissage`}>
-      <TutorialTabs tutorialsByLevel={tutorialsByLevel} />
+      <PageApprentissageContent tutorialsByLevel={tutorialsByLevel} />
     </ContentWrapper>
   );
 }

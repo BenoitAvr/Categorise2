@@ -1,6 +1,6 @@
 // components/MyListModalContent.tsx
 import React, { useState, useEffect, useRef } from 'react';
-import { getAccentClasses, theme } from '@/styles/theme';
+import { getAccentClasses } from '@/styles/theme';
 import { articleClassementInMyList } from '@/types/types';
 import { ListManager } from './ListManager';
 import { TierListView } from './TierListView';
@@ -209,15 +209,11 @@ export default function MyListModalContent({
   };
 
   return (
-    <div className={`flex h-full flex-col ${theme.colors.background.primary}`}>
+    <div className="flex min-h-[500px] flex-col bg-slate-900 text-white">
       {/* Header */}
-      <div
-        className={`p-4 ${theme.colors.background.card} border-b ${theme.colors.border.primary} ${theme.effects.backdrop}`}
-      >
+      <div className="border-b border-slate-700 bg-slate-800 p-4">
         <div className="mb-2 flex items-center justify-between">
-          <h2 className={`text-xl font-bold ${theme.colors.text.primary}`}>
-            Mon Classement de Films
-          </h2>
+          <h2 className="text-xl font-bold text-white">Mon Classement de Films</h2>
           <div className="flex items-center gap-2">
             <ListManager myList={myList} onImportList={handleImportList} />
             <button
@@ -232,7 +228,7 @@ export default function MyListModalContent({
             </button>
           </div>
         </div>
-        <p className={`text-sm ${theme.colors.text.muted}`}>
+        <p className="text-sm text-slate-300">
           {isTierListMode
             ? 'Mode Tier List - Glissez les films vers les tiers S, A, B, C, D'
             : 'Mode Classement Unique - Un seul film par position, glissez vers la dernière position pour créer de nouvelles positions'}
@@ -279,10 +275,8 @@ export default function MyListModalContent({
       </div>
 
       {/* Footer avec statistiques */}
-      <div
-        className={`p-4 ${theme.colors.background.card} border-t ${theme.colors.border.primary} ${theme.effects.backdrop}`}
-      >
-        <div className={`flex items-center justify-between text-sm ${theme.colors.text.muted}`}>
+      <div className="border-t border-slate-700 bg-slate-800 p-4">
+        <div className="flex items-center justify-between text-sm text-slate-300">
           <span>
             {rankedArticles.length} film{rankedArticles.length > 1 ? 's' : ''} classé
             {rankedArticles.length > 1 ? 's' : ''}
