@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Session } from 'next-auth';
 import React from 'react';
 import { signOutAction } from '@/lib/auth-actions';
+import { theme } from '@/styles/theme';
 
 import '@/utils/fontButterfly.css';
 
@@ -10,7 +11,9 @@ import '@/utils/fontButterfly.css';
 function LoginButton() {
   return (
     <Link href="/sign-in">
-      <button className="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-3 font-semibold text-white shadow-lg shadow-emerald-500/30 transition-all duration-300 hover:from-emerald-600 hover:to-teal-600 hover:shadow-emerald-500/40 focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-slate-900 focus:outline-none">
+      <button
+        className={`rounded-xl bg-gradient-to-r ${theme.colors.accent.apprendre.primary} px-5 py-3 font-semibold text-white shadow-lg shadow-emerald-500/30 transition-all duration-300 hover:from-emerald-600 hover:to-teal-600 hover:shadow-emerald-500/40 focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-slate-900 focus:outline-none`}
+      >
         Se connecter
       </button>
     </Link>
@@ -44,8 +47,10 @@ function User({ user }: UserProps) {
   return (
     <div className="flex items-center space-x-3">
       <div className="flex flex-col text-right">
-        <span className="text-sm font-medium text-slate-200">{user?.name || user?.email}</span>
-        <span className="text-xs text-slate-400">Connecté</span>
+        <span className={`text-sm font-medium ${theme.colors.text.primary}`}>
+          {user?.name || user?.email}
+        </span>
+        <span className={`text-xs ${theme.colors.text.muted}`}>Connecté</span>
       </div>
       {user?.image && (
         <Image

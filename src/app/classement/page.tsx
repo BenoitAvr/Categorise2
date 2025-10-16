@@ -1,4 +1,6 @@
 import { Metadata } from 'next';
+import ContentWrapper from '@/components/ContentWrapper';
+import { getAccentClasses, getCardClasses, theme } from '@/styles/theme';
 
 export const metadata: Metadata = {
   title: 'Classement - Categorise',
@@ -7,43 +9,50 @@ export const metadata: Metadata = {
 
 export default function ClassementPage() {
   return (
-    <div className="flex-1 space-y-6">
-      <div className="rounded-2xl border border-slate-700/50 bg-slate-800/30 p-8 backdrop-blur-lg">
-        <div className="text-center">
-          <h1 className="mb-4 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-4xl font-bold text-transparent">
-            🏆 Classement
-          </h1>
-          <p className="text-lg text-slate-300">
-            Consultez les classements et les évaluations des articles.
+    <ContentWrapper
+      title="🏆 Classement"
+      subtitle="Consultez les classements et les évaluations des articles"
+    >
+      <div className="space-y-6">
+        <div className={`${theme.colors.text.secondary} text-lg leading-relaxed`}>
+          <p className="mb-6">
+            Découvrez les contenus les mieux notés par la communauté à travers toutes les
+            catégories.
           </p>
         </div>
-      </div>
 
-      <div className="rounded-2xl border border-slate-700/50 bg-slate-800/30 p-8 backdrop-blur-lg">
-        <h2 className="mb-6 text-2xl font-semibold text-slate-200">Top des articles</h2>
-        <div className="space-y-4">
-          <div className="rounded-xl border border-purple-500/30 bg-gradient-to-r from-purple-500/20 to-pink-500/20 p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="mb-1 text-lg font-medium text-slate-200">
-                  🥇 Article le mieux noté
-                </h3>
-                <p className="text-sm text-slate-400">Score: 4.9/5 • 127 votes</p>
+        <div className="mt-8">
+          <h2 className={`mb-6 text-2xl font-semibold ${theme.colors.text.primary}`}>
+            Top des articles
+          </h2>
+          <div className="space-y-4">
+            <div
+              className={`${getCardClasses('secondary')} bg-gradient-to-r ${getAccentClasses('classement').background} border ${getAccentClasses('classement').border}`}
+            >
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className={`mb-1 text-lg font-medium ${theme.colors.text.primary}`}>
+                    🥇 Article le mieux noté
+                  </h3>
+                  <p className={`text-sm ${theme.colors.text.muted}`}>Score: 4.9/5 • 127 votes</p>
+                </div>
+                <div className="text-2xl">⭐</div>
               </div>
-              <div className="text-2xl">⭐</div>
             </div>
-          </div>
-          <div className="rounded-xl bg-slate-700/30 p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="mb-1 text-lg font-medium text-slate-200">🥈 Deuxième place</h3>
-                <p className="text-sm text-slate-400">Score: 4.7/5 • 89 votes</p>
+            <div className={getCardClasses('secondary')}>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className={`mb-1 text-lg font-medium ${theme.colors.text.primary}`}>
+                    🥈 Deuxième place
+                  </h3>
+                  <p className={`text-sm ${theme.colors.text.muted}`}>Score: 4.7/5 • 89 votes</p>
+                </div>
+                <div className="text-2xl">🌟</div>
               </div>
-              <div className="text-2xl">🌟</div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </ContentWrapper>
   );
 }

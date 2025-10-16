@@ -1,6 +1,7 @@
 import { Session } from 'next-auth';
 import { cache } from 'react';
 import { getCategories } from '@/lib/categories';
+import { getCardClasses, theme } from '@/styles/theme';
 import Navbar from '@/ui/navbar';
 import CategoryActions from './Category/CategoryActions';
 import MainLayout from './MainLayout';
@@ -27,8 +28,12 @@ export default async function AppContent({ children, session }: AppContentProps)
       <MainLayout session={session} categories={categories}>
         {/* Sidebar des catégories */}
         <aside className="w-72 flex-shrink-0">
-          <div className="sticky top-32 max-h-[calc(100vh-10rem)] overflow-y-auto rounded-2xl border border-slate-700/50 bg-slate-800/50 p-4 shadow-xl backdrop-blur-lg">
-            <h3 className="mb-4 px-2 text-lg font-bold text-white">📑 Catégories</h3>
+          <div
+            className={`${getCardClasses('sidebar')} sticky top-32 max-h-[calc(100vh-10rem)] overflow-y-auto`}
+          >
+            <h3 className={`mb-4 px-2 text-lg font-bold ${theme.colors.text.primary}`}>
+              📑 Catégories
+            </h3>
             <CategoryActions session={session} initialCategories={categories} />
           </div>
         </aside>
