@@ -1,6 +1,6 @@
 import React from 'react';
-import { MovieCard } from './MovieCard';
 import { articleClassementInMyList } from '@/types/types';
+import { MovieCard } from './MovieCard';
 
 interface UniqueRankingViewProps {
   maxRank: number;
@@ -9,7 +9,11 @@ interface UniqueRankingViewProps {
   draggedFromUnranked: boolean;
   onDragOver: (e: React.DragEvent<HTMLDivElement>) => void;
   onDropOnRank: (e: React.DragEvent<HTMLDivElement>, rank: number) => void;
-  onDragStart: (e: React.DragEvent<HTMLDivElement>, article: articleClassementInMyList, fromUnranked: boolean) => void;
+  onDragStart: (
+    e: React.DragEvent<HTMLDivElement>,
+    article: articleClassementInMyList,
+    fromUnranked: boolean,
+  ) => void;
   onDragEnd: () => void;
   onRemoveFromRanking: (articleId: string) => void;
 }
@@ -23,34 +27,34 @@ export function UniqueRankingView({
   onDropOnRank,
   onDragStart,
   onDragEnd,
-  onRemoveFromRanking
+  onRemoveFromRanking,
 }: UniqueRankingViewProps) {
   return (
     <div className="max-h-96 overflow-y-auto pr-2">
-      <div className="space-y-4 mb-4">
+      <div className="mb-4 space-y-4">
         {Array.from({ length: maxRank }, (_, index) => {
           const rank = index + 1;
           const articlesInRank = getArticlesByRank(rank);
           const article = articlesInRank[0];
-          
+
           return (
             <div key={rank} className="flex items-center gap-4">
               {/* Numéro de rank */}
               <div className="shrink-0">
-                <div className="w-12 h-12 bg-linear-to-r from-blue-500 to-purple-600 text-white rounded-full flex items-center justify-center text-lg font-bold shadow-lg">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-lg font-bold text-white shadow-lg">
                   {rank}
                 </div>
               </div>
               {/* Zone de drop */}
               <div
-                className={`flex-1 bg-white border-2 border-gray-200 rounded-lg p-4 min-h-20 transition-all duration-200 ${
-                  draggedItem && !draggedFromUnranked ? 'border-blue-400 bg-blue-50' : ''
+                className={`min-h-20 flex-1 rounded-xl border-2 border-slate-600/30 bg-slate-700/30 p-4 transition-all duration-200 ${
+                  draggedItem && !draggedFromUnranked ? 'border-purple-400/50 bg-purple-500/10' : ''
                 }`}
                 onDragOver={onDragOver}
                 onDrop={(e) => onDropOnRank(e, rank)}
               >
                 {!article ? (
-                  <div className="text-center py-4 text-gray-400 border-2 border-dashed border-gray-300 rounded-lg">
+                  <div className="rounded-lg border-2 border-dashed border-slate-600/30 py-4 text-center text-slate-400">
                     <p className="text-sm">Position {rank} - Glissez un film ici</p>
                   </div>
                 ) : (
@@ -60,7 +64,7 @@ export function UniqueRankingView({
                     onDragStart={onDragStart}
                     onDragEnd={onDragEnd}
                     onRemove={onRemoveFromRanking}
-                    className="bg-gray-50 rounded-lg p-3 border border-gray-200 cursor-grab transition-all duration-200"
+                    className="cursor-grab rounded-xl border border-slate-600/30 bg-slate-700/50 p-3 transition-all duration-200"
                   />
                 )}
               </div>

@@ -1,9 +1,8 @@
 // components/Ranking/ArticleClassementCard.tsx
 import { Star, Heart, Plus, ChevronDown, ChevronUp, List, Trash2, Trophy, Tag } from 'lucide-react';
-import { articleClassement } from '@/types/types';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
-
+import { articleClassement } from '@/types/types';
 import { toggleLikeArticle, handleRateSlider, AddToMyList, RemoveFromMyList } from './actions';
 
 interface ArticleClassementCardProps {
@@ -22,14 +21,14 @@ export default function ArticleClassementCard({
   onShowMyList,
   IsInMyList = false,
   categorySlug,
-  rank
+  rank,
 }: ArticleClassementCardProps) {
   const [isInMyList, setIsInMyList] = useState(IsInMyList);
   const [liked, setLiked] = useState(articleOfficialClassement.liked);
   const [rating, setRating] = useState(articleOfficialClassement.rating ?? 0);
   const [showRatingTool, setShowRatingTool] = useState(false);
   const [confirmedRating, setConfirmedRating] = useState<number | null>(
-    articleOfficialClassement.rating ? articleOfficialClassement.rating : null
+    articleOfficialClassement.rating ? articleOfficialClassement.rating : null,
   );
   const [showConfirmRemove, setShowConfirmRemove] = useState(false);
 
@@ -107,7 +106,7 @@ export default function ArticleClassementCard({
       setIsInMyList(false);
       setShowConfirmRemove(false);
     } catch (error: unknown) {
-      console.error("Erreur lors de la suppression de la liste :", error);
+      console.error('Erreur lors de la suppression de la liste :', error);
     }
   };
 
@@ -117,112 +116,123 @@ export default function ArticleClassementCard({
     setShowRatingTool(!showRatingTool);
   };
 
-  const currentRating = ratingSource === 'imdb' ? articleOfficialClassement.averageRatingIMDB : articleOfficialClassement.scoreCategorise;
+  const currentRating =
+    ratingSource === 'imdb'
+      ? articleOfficialClassement.averageRatingIMDB
+      : articleOfficialClassement.scoreCategorise;
   const currentVotes = ratingSource === 'imdb' ? articleOfficialClassement.numVotesIMDB : null;
-  const currentRank = ratingSource === 'categorise' ? articleOfficialClassement.rankCategorise : null;
+  const currentRank =
+    ratingSource === 'categorise' ? articleOfficialClassement.rankCategorise : null;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 w-full max-w-4xl group border border-slate-200 relative">
+    <div className="group relative w-full max-w-4xl rounded-xl border border-slate-600/30 bg-slate-700/30 shadow-sm transition-all duration-300 hover:shadow-md">
       <div className="p-3 sm:p-4 md:p-6">
-        <div className="flex flex-col md:flex-row gap-4 md:gap-6">
-          <div className="relative w-32 h-48 sm:w-20 sm:h-28 md:w-24 md:h-32 shrink-0 mx-auto md:mx-0">
+        <div className="flex flex-col gap-4 md:flex-row md:gap-6">
+          <div className="relative mx-auto h-48 w-32 shrink-0 sm:h-28 sm:w-20 md:mx-0 md:h-32 md:w-24">
             {articleOfficialClassement.image_url ? (
               <Image
                 src={articleOfficialClassement.image_url}
-                alt={articleOfficialClassement.titre_fr || articleOfficialClassement.titre_en || 'classement'}
+                alt={
+                  articleOfficialClassement.titre_fr ||
+                  articleOfficialClassement.titre_en ||
+                  'classement'
+                }
                 fill
-                className="object-cover rounded-lg shadow-sm group-hover:shadow-md transition-all duration-300"
+                className="rounded-lg object-cover shadow-sm transition-all duration-300 group-hover:shadow-md"
                 sizes="80px"
               />
             ) : (
-              <div className="w-full h-full bg-slate-100 rounded-lg flex items-center justify-center shadow-sm">
-                <span className="text-xs text-slate-500 font-medium">No image</span>
+              <div className="flex h-full w-full items-center justify-center rounded-lg bg-slate-600/50 shadow-sm">
+                <span className="text-xs font-medium text-slate-300">No image</span>
               </div>
             )}
-            
+
             {/* Badge de rang Catégorisé */}
             {ratingSource === 'categorise' && currentRank && (
-              <div className="absolute -top-1 -right-1 bg-blue-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-full shadow-md flex items-center gap-1">
-                <Trophy size={10} />
-                #{currentRank}
+              <div className="absolute -top-1 -right-1 flex items-center gap-1 rounded-full bg-blue-600 px-1.5 py-0.5 text-xs font-bold text-white shadow-md">
+                <Trophy size={10} />#{currentRank}
               </div>
             )}
 
             {/* Badge de rang général */}
             {rank && (
-              <div className="absolute -top-1 -left-1 bg-slate-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-full shadow-md">
+              <div className="absolute -top-1 -left-1 rounded-full bg-slate-600 px-1.5 py-0.5 text-xs font-bold text-white shadow-md">
                 #{rank}
               </div>
             )}
           </div>
 
-          <div className="flex-1 flex flex-col min-w-0 relative items-center md:items-start text-center md:text-left">
-            <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-4 w-full">
-              <div className="flex flex-col gap-2 flex-1 min-w-0">
+          <div className="relative flex min-w-0 flex-1 flex-col items-center text-center md:items-start md:text-left">
+            <div className="flex w-full flex-col items-center justify-between gap-4 md:flex-row md:items-start">
+              <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <div>
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 group-hover:text-blue-600 transition-colors duration-200 line-clamp-2">
-                    {articleOfficialClassement.titre_fr || articleOfficialClassement.titre_en || 'Titre non disponible'}
+                  <h3 className="line-clamp-2 text-lg font-bold text-slate-200 transition-colors duration-200 group-hover:text-purple-400 sm:text-xl md:text-2xl">
+                    {articleOfficialClassement.titre_fr ||
+                      articleOfficialClassement.titre_en ||
+                      'Titre non disponible'}
                   </h3>
-                  {articleOfficialClassement.titre_en && 
-                   articleOfficialClassement.titre_fr && 
-                   articleOfficialClassement.titre_en !== articleOfficialClassement.titre_fr && (
-                    <p className="text-xs sm:text-sm text-slate-500 mt-1 italic">
-                      {articleOfficialClassement.titre_en}
-                    </p>
-                  )}
+                  {articleOfficialClassement.titre_en &&
+                    articleOfficialClassement.titre_fr &&
+                    articleOfficialClassement.titre_en !== articleOfficialClassement.titre_fr && (
+                      <p className="mt-1 text-xs text-slate-400 italic sm:text-sm">
+                        {articleOfficialClassement.titre_en}
+                      </p>
+                    )}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 justify-center md:justify-start">
+                <div className="flex flex-wrap items-center justify-center gap-3 md:justify-start">
                   {/* Note IMDB/Catégorisé */}
                   {currentRating !== null && (
-                    <div className="flex items-center gap-2 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200">
-                      <Star 
-                        className={`w-4 h-4 fill-current ${ratingSource === 'imdb' ? 'text-amber-500' : 'text-blue-500'}`}
+                    <div className="flex items-center gap-2 rounded-lg border border-slate-600/30 bg-slate-600/30 px-2 py-1">
+                      <Star
+                        className={`h-4 w-4 fill-current ${ratingSource === 'imdb' ? 'text-amber-500' : 'text-purple-400'}`}
                       />
                       <div className="flex flex-col">
-                        <span className="font-bold text-xs sm:text-sm text-slate-800">
-                          {ratingSource === 'imdb' ? 
-                            currentRating.toFixed(1) : 
-                            `${Number(currentRating)}/10`
-                          }
+                        <span className="text-xs font-bold text-slate-200 sm:text-sm">
+                          {ratingSource === 'imdb'
+                            ? currentRating.toFixed(1)
+                            : `${Number(currentRating)}/10`}
                         </span>
-                        <span className="text-xs text-slate-500">
-                          {ratingSource === 'imdb' ? 
-                            (currentVotes ? `${currentVotes.toLocaleString()} votes` : 'IMDB') : 
-                            'Catégorisé'
-                          }
+                        <span className="text-xs text-slate-400">
+                          {ratingSource === 'imdb'
+                            ? currentVotes
+                              ? `${currentVotes.toLocaleString()} votes`
+                              : 'IMDB'
+                            : 'Catégorisé'}
                         </span>
                       </div>
                     </div>
                   )}
 
-                  <div className="flex items-center gap-1 px-2 py-1 bg-slate-100 rounded-lg">
-                    <Tag size={12} />
-                    <span className="text-xs capitalize">{categorySlug}</span>
+                  <div className="flex items-center gap-1 rounded-lg bg-slate-600/50 px-2 py-1">
+                    <Tag size={12} className="text-slate-300" />
+                    <span className="text-xs text-slate-300 capitalize">{categorySlug}</span>
                   </div>
 
                   {/* Statut dans ma liste */}
                   {isInMyList && (
-                    <div className="flex items-center gap-1 px-2 py-1 bg-blue-50 text-blue-700 rounded-lg text-xs font-medium border border-blue-200">
-                      <div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
+                    <div className="flex items-center gap-1 rounded-lg border border-purple-500/30 bg-purple-500/20 px-2 py-1 text-xs font-medium text-purple-300">
+                      <div className="h-1.5 w-1.5 rounded-full bg-purple-400"></div>
                       Dans ma liste
                     </div>
                   )}
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center md:justify-end gap-2 sm:gap-3 shrink-0 mt-4 md:mt-0 relative">
+              <div className="relative mt-4 flex shrink-0 flex-col items-center justify-center gap-2 sm:flex-row sm:gap-3 md:mt-0 md:justify-end">
                 {/* Bouton Like */}
                 <button
                   type="button"
                   onClick={handleLike}
-                  className={`group/like p-2 rounded-lg transition-all duration-200 shrink-0 ${
+                  className={`group/like shrink-0 rounded-lg p-2 transition-all duration-200 ${
                     liked
                       ? 'bg-rose-500 text-white shadow-md'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-rose-500'
+                      : 'bg-slate-600/30 text-slate-300 hover:bg-slate-600/50 hover:text-rose-400'
                   }`}
                 >
-                  <Heart className={`w-4 h-4 transition-transform group-hover/like:scale-110 ${liked ? 'fill-current' : ''}`} />
+                  <Heart
+                    className={`h-4 w-4 transition-transform group-hover/like:scale-110 ${liked ? 'fill-current' : ''}`}
+                  />
                 </button>
 
                 {/* Bouton Ma note */}
@@ -230,9 +240,9 @@ export default function ArticleClassementCard({
                   <button
                     type="button"
                     onClick={handleToggleRatingTool}
-                    className="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium bg-slate-50 hover:bg-slate-100 text-slate-700 transition-all duration-200 border border-slate-200 hover:border-slate-300 group/rating whitespace-nowrap shrink-0"
+                    className="group/rating flex shrink-0 items-center gap-1 rounded-lg border border-slate-600/30 bg-slate-600/30 px-2 py-1 text-xs font-medium whitespace-nowrap text-slate-300 transition-all duration-200 hover:border-slate-500/50 hover:bg-slate-600/50"
                   >
-                    <Star className="w-3 h-3 text-amber-500 group-hover/rating:text-amber-600 transition-colors shrink-0" />
+                    <Star className="h-3 w-3 shrink-0 text-amber-500 transition-colors group-hover/rating:text-amber-600" />
                     <span className="hidden sm:inline">Ma note</span>
                     {confirmedRating !== null && (
                       <span className={`font-bold ${getRatingColor(confirmedRating * 10)}`}>
@@ -240,19 +250,19 @@ export default function ArticleClassementCard({
                       </span>
                     )}
                     {showRatingTool ? (
-                      <ChevronUp className="w-3 h-3 transition-transform shrink-0" />
+                      <ChevronUp className="h-3 w-3 shrink-0 transition-transform" />
                     ) : (
-                      <ChevronDown className="w-3 h-3 transition-transform shrink-0" />
+                      <ChevronDown className="h-3 w-3 shrink-0 transition-transform" />
                     )}
                   </button>
 
                   {/* Outil de notation */}
                   {showRatingTool && (
-                    <div className="absolute top-full right-0 mt-2 border border-slate-200 p-4 rounded-xl bg-white shadow-xl transform transition-all duration-300 ease-out scale-100 opacity-100 w-72 z-50">
-                      <div className="flex flex-col items-center mb-3">
-                        <span className="text-3xl font-bold text-slate-800 mb-1">
+                    <div className="absolute top-full right-0 z-50 mt-2 w-72 scale-100 transform rounded-xl border border-slate-600/30 bg-slate-800 p-4 opacity-100 shadow-xl transition-all duration-300 ease-out">
+                      <div className="mb-3 flex flex-col items-center">
+                        <span className="mb-1 text-3xl font-bold text-slate-200">
                           {rating}
-                          <span className="text-lg text-slate-500">/10</span>
+                          <span className="text-lg text-slate-400">/10</span>
                         </span>
                         <span className={`text-sm font-semibold ${getRatingColor(rating * 10)}`}>
                           {getRatingLabel(rating * 10)}
@@ -260,19 +270,21 @@ export default function ArticleClassementCard({
                       </div>
 
                       <div className="relative mb-3">
-                        <div className="w-full h-2 bg-gradient-to-r from-slate-200 via-amber-400 to-emerald-400 rounded-full shadow-inner" />
+                        <div className="h-2 w-full rounded-full bg-gradient-to-r from-slate-200 via-amber-400 to-emerald-400 shadow-inner" />
                         <input
                           type="range"
                           min="0"
                           max="10"
                           step="0.1"
                           value={rating}
-                          onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleSliderChange(Number(e.target.value))}
-                          className="absolute top-0 w-full h-2 appearance-none bg-transparent cursor-pointer custom-slider-thumb"
+                          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                            handleSliderChange(Number(e.target.value))
+                          }
+                          className="custom-slider-thumb absolute top-0 h-2 w-full cursor-pointer appearance-none bg-transparent"
                         />
                       </div>
 
-                      <div className="flex justify-between text-xs text-slate-500 mb-3">
+                      <div className="mb-3 flex justify-between text-xs text-slate-400">
                         <span>0</span>
                         <span>5</span>
                         <span>10</span>
@@ -281,7 +293,7 @@ export default function ArticleClassementCard({
                       <button
                         type="button"
                         onClick={handleConfirmRating}
-                        className="w-full px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-all duration-200 text-xs font-bold shadow-md hover:shadow-lg"
+                        className="w-full rounded-lg bg-purple-600 px-3 py-2 text-xs font-bold text-white shadow-md transition-all duration-200 hover:bg-purple-700 hover:shadow-lg"
                       >
                         Valider la note
                       </button>
@@ -299,9 +311,9 @@ export default function ArticleClassementCard({
                         e.stopPropagation();
                         if (onShowMyList) onShowMyList();
                       }}
-                      className="flex items-center gap-1 px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition-all duration-200 shadow-sm hover:shadow-md whitespace-nowrap"
+                      className="flex items-center gap-1 rounded-lg bg-purple-600 px-3 py-2 text-xs font-medium whitespace-nowrap text-white shadow-sm transition-all duration-200 hover:bg-purple-700 hover:shadow-md"
                     >
-                      <List className="w-3 h-3 shrink-0" />
+                      <List className="h-3 w-3 shrink-0" />
                       <span className="hidden lg:inline">Mon classement</span>
                     </button>
 
@@ -313,16 +325,16 @@ export default function ArticleClassementCard({
                           e.stopPropagation();
                           setShowConfirmRemove(true);
                         }}
-                        className="flex items-center gap-1 px-2 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-all duration-200 border border-slate-200"
+                        className="flex items-center gap-1 rounded-lg border border-slate-600/30 bg-slate-600/30 px-2 py-2 text-xs font-medium text-slate-300 transition-all duration-200 hover:bg-slate-600/50"
                       >
-                        <Trash2 className="w-3 h-3 shrink-0" />
+                        <Trash2 className="h-3 w-3 shrink-0" />
                       </button>
                     ) : (
                       <div className="flex gap-1">
                         <button
                           type="button"
                           onClick={handleRemoveFromList}
-                          className="px-2 py-2 bg-rose-500 hover:bg-rose-600 text-white text-xs font-medium rounded-lg transition-all duration-200"
+                          className="rounded-lg bg-rose-500 px-2 py-2 text-xs font-medium text-white transition-all duration-200 hover:bg-rose-600"
                         >
                           ✓
                         </button>
@@ -333,7 +345,7 @@ export default function ArticleClassementCard({
                             e.stopPropagation();
                             setShowConfirmRemove(false);
                           }}
-                          className="px-2 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg transition-all duration-200"
+                          className="rounded-lg bg-slate-600/30 px-2 py-2 text-xs font-medium text-slate-300 transition-all duration-200 hover:bg-slate-600/50"
                         >
                           ✕
                         </button>
@@ -344,9 +356,9 @@ export default function ArticleClassementCard({
                   <button
                     type="button"
                     onClick={handleAddToMyList}
-                    className="flex items-center gap-1 px-3 py-2 rounded-lg bg-blue-500 hover:bg-blue-600 text-white text-xs font-medium transition-all duration-200 shadow-sm hover:shadow-md whitespace-nowrap"
+                    className="flex items-center gap-1 rounded-lg bg-purple-500 px-3 py-2 text-xs font-medium whitespace-nowrap text-white shadow-sm transition-all duration-200 hover:bg-purple-600 hover:shadow-md"
                   >
-                    <Plus className="w-3 h-3 shrink-0" />
+                    <Plus className="h-3 w-3 shrink-0" />
                     <span>Ajouter</span>
                   </button>
                 )}

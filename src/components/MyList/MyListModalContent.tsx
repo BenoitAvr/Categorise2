@@ -1,10 +1,11 @@
 // components/MyListModalContent.tsx
 import React, { useState, useEffect, useRef } from 'react';
+import { getAccentClasses, theme } from '@/styles/theme';
+import { articleClassementInMyList } from '@/types/types';
+import { ListManager } from './ListManager';
 import { TierListView } from './TierListView';
 import { UniqueRankingView } from './UniqueRankingView';
 import { UnrankedSection } from './UnrankedSection';
-import { ListManager } from './ListManager';
-import { articleClassementInMyList } from '@/types/types';
 
 interface MyListModalContentProps {
   myList: articleClassementInMyList[];
@@ -27,24 +28,24 @@ export default function MyListModalContent({
   const latestmyListRef = useRef<articleClassementInMyList[]>(myList);
 
   // Séparer les articles classés et non classés selon le mode
-  const rankedArticles = myList.filter(article => 
-    isTierListMode 
-      ? article.rankTierList !== undefined && article.rankTierList !== null 
-      : article.rank !== undefined && article.rank !== null
+  const rankedArticles = myList.filter((article) =>
+    isTierListMode
+      ? article.rankTierList !== undefined && article.rankTierList !== null
+      : article.rank !== undefined && article.rank !== null,
   );
-  
-  const unrankedArticles = myList.filter(article => 
-    isTierListMode 
-      ? article.rankTierList === undefined || article.rankTierList === null 
-      : article.rank === undefined || article.rank === null
+
+  const unrankedArticles = myList.filter((article) =>
+    isTierListMode
+      ? article.rankTierList === undefined || article.rankTierList === null
+      : article.rank === undefined || article.rank === null,
   );
 
   useEffect(() => {
     latestmyListRef.current = myList;
     if (!isTierListMode) {
       const highestRank = Math.max(
-        ...rankedArticles.map(a => typeof a.rank === 'number' ? a.rank : 0), 
-        0
+        ...rankedArticles.map((a) => (typeof a.rank === 'number' ? a.rank : 0)),
+        0,
       );
       setMaxRank(Math.max(highestRank + 3, 3));
     }
@@ -63,7 +64,11 @@ export default function MyListModalContent({
     }, 5000);
   };
 
-  const handleDragStart = (e: React.DragEvent<HTMLDivElement>, article: articleClassementInMyList, fromUnranked: boolean = false) => {
+  const handleDragStart = (
+    e: React.DragEvent<HTMLDivElement>,
+    article: articleClassementInMyList,
+    fromUnranked: boolean = false,
+  ) => {
     setDraggedItem(article);
     setDraggedFromUnranked(fromUnranked);
     e.dataTransfer.effectAllowed = 'move';
@@ -80,36 +85,35 @@ export default function MyListModalContent({
     if (!draggedItem) return;
 
     const updatedList = [...myList];
-    const articleIndex = updatedList.findIndex(a => a.id === draggedItem.id);
+    const articleIndex = updatedList.findIndex((a) => a.id === draggedItem.id);
 
     if (articleIndex !== -1) {
       if (isTierListMode) {
-        updatedList[articleIndex] = { 
-          ...updatedList[articleIndex], 
+        updatedList[articleIndex] = {
+          ...updatedList[articleIndex],
           rankTierList: String(targetRank),
-          rank: undefined
+          rank: undefined,
         };
       } else {
-        const existingArticleIndex = updatedList.findIndex(a => 
-          a.rank === targetRank && 
-          a.id !== draggedItem.id
+        const existingArticleIndex = updatedList.findIndex(
+          (a) => a.rank === targetRank && a.id !== draggedItem.id,
         );
 
         if (existingArticleIndex !== -1) {
-          updatedList[existingArticleIndex] = { 
-            ...updatedList[existingArticleIndex], 
-            rank: draggedItem.rank 
+          updatedList[existingArticleIndex] = {
+            ...updatedList[existingArticleIndex],
+            rank: draggedItem.rank,
           };
         }
-        
-        updatedList[articleIndex] = { 
-          ...updatedList[articleIndex], 
+
+        updatedList[articleIndex] = {
+          ...updatedList[articleIndex],
           rank: Number(targetRank),
-          rankTierList: undefined
+          rankTierList: undefined,
         };
 
         if (targetRank === maxRank) {
-          setMaxRank(prev => prev + 3);
+          setMaxRank((prev) => prev + 3);
         }
       }
 
@@ -124,16 +128,16 @@ export default function MyListModalContent({
     e.preventDefault();
     if (!draggedItem || draggedFromUnranked) return;
 
-    const updatedList = myList.map(article => 
-      article.id === draggedItem.id 
-        ? { 
-            ...article, 
+    const updatedList = myList.map((article) =>
+      article.id === draggedItem.id
+        ? {
+            ...article,
             rank: undefined,
-            rankTierList: undefined 
+            rankTierList: undefined,
           }
-        : article
+        : article,
     );
-    
+
     handleReorder(updatedList);
     setDraggedItem(null);
     setDraggedFromUnranked(false);
@@ -145,23 +149,23 @@ export default function MyListModalContent({
   };
 
   const removeFromRanking = (articleId: string) => {
-    const updatedList = myList.map(article => 
-      article.id === articleId 
-        ? { 
-            ...article, 
+    const updatedList = myList.map((article) =>
+      article.id === articleId
+        ? {
+            ...article,
             rank: undefined,
-            rankTierList: undefined 
+            rankTierList: undefined,
           }
-        : article
+        : article,
     );
     handleReorder(updatedList);
   };
 
   const switchMode = () => {
-    const updatedList = myList.map(article => ({
+    const updatedList = myList.map((article) => ({
       ...article,
       rank: undefined,
-      rankTierList: undefined
+      rankTierList: undefined,
     }));
     handleReorder(updatedList);
     setIsTierListMode(!isTierListMode);
@@ -169,33 +173,33 @@ export default function MyListModalContent({
 
   const getArticlesByRank = (rank: number | string) => {
     if (isTierListMode) {
-      return rankedArticles.filter(article => article.rankTierList === rank);
+      return rankedArticles.filter((article) => article.rankTierList === rank);
     } else {
-      return rankedArticles.filter(article => article.rank === rank);
+      return rankedArticles.filter((article) => article.rank === rank);
     }
   };
 
   const handleImportList = (importedList: articleClassementInMyList[]) => {
     // Fusionner avec la liste existante
     const mergedList = [...myList];
-    let nextAvailableRank = Math.max(...mergedList.map(a => a.rank || 0), 0) + 1;
+    let nextAvailableRank = Math.max(...mergedList.map((a) => a.rank || 0), 0) + 1;
 
-    importedList.forEach(importedArticle => {
-      const existingIndex = mergedList.findIndex(a => a.id === importedArticle.id);
-      
+    importedList.forEach((importedArticle) => {
+      const existingIndex = mergedList.findIndex((a) => a.id === importedArticle.id);
+
       if (existingIndex !== -1) {
         // Article existe déjà, mettre à jour le rang
         mergedList[existingIndex] = {
           ...mergedList[existingIndex],
           rank: importedArticle.rank,
-          rankTierList: importedArticle.rankTierList
+          rankTierList: importedArticle.rankTierList,
         };
       } else {
         // Nouvel article, l'ajouter à la fin si pas de rang défini
         const newArticle = {
           ...importedArticle,
           rank: importedArticle.rank || (isTierListMode ? undefined : nextAvailableRank++),
-          rankTierList: importedArticle.rankTierList
+          rankTierList: importedArticle.rankTierList,
         };
         mergedList.push(newArticle);
       }
@@ -205,38 +209,38 @@ export default function MyListModalContent({
   };
 
   return (
-    <div className="flex flex-col h-full bg-gray-50">
+    <div className={`flex h-full flex-col ${theme.colors.background.primary}`}>
       {/* Header */}
-      <div className="p-4 bg-white border-b border-gray-200">
-        <div className="flex items-center justify-between mb-2">
-          <h2 className="text-xl font-bold text-gray-800">Mon Classement de Films</h2>
+      <div
+        className={`p-4 ${theme.colors.background.card} border-b ${theme.colors.border.primary} ${theme.effects.backdrop}`}
+      >
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className={`text-xl font-bold ${theme.colors.text.primary}`}>
+            Mon Classement de Films
+          </h2>
           <div className="flex items-center gap-2">
-            <ListManager 
-              myList={myList}
-              onImportList={handleImportList}
-            />
+            <ListManager myList={myList} onImportList={handleImportList} />
             <button
               onClick={switchMode}
-              className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
-                isTierListMode 
-                  ? 'bg-linear-to-r from-red-500 to-blue-500 text-white shadow-lg' 
-                  : 'bg-linear-to-r from-blue-500 to-purple-600 text-white shadow-lg'
+              className={`rounded-xl px-4 py-2 font-medium transition-all duration-200 ${
+                isTierListMode
+                  ? `bg-gradient-to-r ${getAccentClasses('classement').primary} text-white shadow-lg ${getAccentClasses('classement').hover}`
+                  : `bg-gradient-to-r ${getAccentClasses('apprendre').primary} text-white shadow-lg ${getAccentClasses('apprendre').hover}`
               }`}
             >
               {isTierListMode ? '🏆 Tier List' : '📍 Classement'}
             </button>
           </div>
         </div>
-        <p className="text-sm text-gray-600">
-          {isTierListMode 
+        <p className={`text-sm ${theme.colors.text.muted}`}>
+          {isTierListMode
             ? 'Mode Tier List - Glissez les films vers les tiers S, A, B, C, D'
-            : 'Mode Classement Unique - Un seul film par position, glissez vers la dernière position pour créer de nouvelles positions'
-          }
+            : 'Mode Classement Unique - Un seul film par position, glissez vers la dernière position pour créer de nouvelles positions'}
         </p>
       </div>
 
       {/* Zone de classement */}
-      <div className="flex-1 p-4 overflow-auto">
+      <div className="flex-1 overflow-auto p-4">
         <div className="mb-6">
           {isTierListMode ? (
             <TierListView
@@ -275,17 +279,19 @@ export default function MyListModalContent({
       </div>
 
       {/* Footer avec statistiques */}
-      <div className="p-4 bg-white border-t border-gray-200">
-        <div className="flex justify-between items-center text-sm text-gray-600">
+      <div
+        className={`p-4 ${theme.colors.background.card} border-t ${theme.colors.border.primary} ${theme.effects.backdrop}`}
+      >
+        <div className={`flex items-center justify-between text-sm ${theme.colors.text.muted}`}>
           <span>
-            {rankedArticles.length} film{rankedArticles.length > 1 ? 's' : ''} classé{rankedArticles.length > 1 ? 's' : ''}
+            {rankedArticles.length} film{rankedArticles.length > 1 ? 's' : ''} classé
+            {rankedArticles.length > 1 ? 's' : ''}
           </span>
           <span>
-            {unrankedArticles.length} film{unrankedArticles.length > 1 ? 's' : ''} non classé{unrankedArticles.length > 1 ? 's' : ''}
+            {unrankedArticles.length} film{unrankedArticles.length > 1 ? 's' : ''} non classé
+            {unrankedArticles.length > 1 ? 's' : ''}
           </span>
-          <span>
-            Mode: {isTierListMode ? 'Tier List' : 'Classement Unique'}
-          </span>
+          <span>Mode: {isTierListMode ? 'Tier List' : 'Classement Unique'}</span>
         </div>
       </div>
     </div>

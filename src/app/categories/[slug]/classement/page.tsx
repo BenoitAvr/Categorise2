@@ -30,15 +30,13 @@ export default async function ClassementPage({ params }: { params: Promise<{ slu
         <div className="-m-8">
           {' '}
           {/* Retirer les paddings internes pour le composant client */}
-          <div className="rounded-xl bg-slate-50">
-            <ClientOfficialClassement
-              categorySlug={categorySlug}
-              OfficialClassement={officialClassement}
-              initialRatingSource={ratingSource}
-              isAuthenticated={!!userId}
-              MyList={myList}
-            />
-          </div>
+          <ClientOfficialClassement
+            categorySlug={categorySlug}
+            OfficialClassement={officialClassement}
+            initialRatingSource={ratingSource}
+            isAuthenticated={!!userId}
+            MyList={myList}
+          />
         </div>
       </ContentWrapper>
     </div>

@@ -3,11 +3,41 @@ import React from 'react';
 import { MovieCard } from './MovieCard';
 
 const tierConfig = [
-  { key: 'S', label: 'S', color: 'bg-red-500', bgColor: 'bg-red-50', borderColor: 'border-red-200' },
-  { key: 'A', label: 'A', color: 'bg-orange-500', bgColor: 'bg-orange-50', borderColor: 'border-orange-200' },
-  { key: 'B', label: 'B', color: 'bg-yellow-500', bgColor: 'bg-yellow-50', borderColor: 'border-yellow-200' },
-  { key: 'C', label: 'C', color: 'bg-green-500', bgColor: 'bg-green-50', borderColor: 'border-green-200' },
-  { key: 'D', label: 'D', color: 'bg-blue-500', bgColor: 'bg-blue-50', borderColor: 'border-blue-200' },
+  {
+    key: 'S',
+    label: 'S',
+    color: 'bg-red-500',
+    bgColor: 'bg-red-500/10',
+    borderColor: 'border-red-500/30',
+  },
+  {
+    key: 'A',
+    label: 'A',
+    color: 'bg-orange-500',
+    bgColor: 'bg-orange-500/10',
+    borderColor: 'border-orange-500/30',
+  },
+  {
+    key: 'B',
+    label: 'B',
+    color: 'bg-yellow-500',
+    bgColor: 'bg-yellow-500/10',
+    borderColor: 'border-yellow-500/30',
+  },
+  {
+    key: 'C',
+    label: 'C',
+    color: 'bg-green-500',
+    bgColor: 'bg-green-500/10',
+    borderColor: 'border-green-500/30',
+  },
+  {
+    key: 'D',
+    label: 'D',
+    color: 'bg-blue-500',
+    bgColor: 'bg-blue-500/10',
+    borderColor: 'border-blue-500/30',
+  },
 ];
 
 export function TierListView({
@@ -18,34 +48,36 @@ export function TierListView({
   onDropOnRank,
   onDragStart,
   onDragEnd,
-  onRemoveFromRanking
+  onRemoveFromRanking,
 }) {
   return (
-    <div className="flex gap-4 mb-4">
+    <div className="mb-4 flex gap-4">
       {tierConfig.map((tier) => {
         const articlesInTier = getArticlesByRank(tier.key);
-        
+
         return (
-          <div key={tier.key} className="flex-1 min-w-0">
+          <div key={tier.key} className="min-w-0 flex-1">
             {/* En-tête de tier */}
-            <div className={`${tier.bgColor} ${tier.borderColor} rounded-t-lg border border-b-0 p-3 text-center`}>
-              <div className={`w-12 h-12 ${tier.color} text-white rounded-lg flex items-center justify-center mx-auto mb-2 text-xl font-bold shadow-lg`}>
+            <div
+              className={`${tier.bgColor} ${tier.borderColor} rounded-t-lg border border-b-0 p-3 text-center`}
+            >
+              <div
+                className={`h-12 w-12 ${tier.color} mx-auto mb-2 flex items-center justify-center rounded-lg text-xl font-bold text-white shadow-lg`}
+              >
                 {tier.label}
               </div>
-              <span className="text-sm font-medium text-gray-700">
-                Tier {tier.label}
-              </span>
+              <span className="text-sm font-medium text-slate-300">Tier {tier.label}</span>
             </div>
             {/* Zone de drop */}
             <div
-              className={`${tier.bgColor} ${tier.borderColor} border rounded-b-lg min-h-96 p-3 space-y-3 transition-all duration-200 ${
+              className={`${tier.bgColor} ${tier.borderColor} min-h-96 space-y-3 rounded-b-lg border p-3 transition-all duration-200 ${
                 draggedItem && !draggedFromUnranked ? `${tier.borderColor} border-2` : ''
               }`}
               onDragOver={onDragOver}
               onDrop={(e) => onDropOnRank(e, tier.key)}
             >
               {articlesInTier.length === 0 ? (
-                <div className="text-center py-8 text-gray-400 border-2 border-dashed border-gray-300 rounded-lg bg-white/50">
+                <div className="rounded-lg border-2 border-dashed border-slate-600/30 bg-slate-700/20 py-8 text-center text-slate-400">
                   <p className="text-sm">Glissez un film ici</p>
                 </div>
               ) : (
@@ -57,7 +89,7 @@ export function TierListView({
                     onDragStart={onDragStart}
                     onDragEnd={onDragEnd}
                     onRemove={onRemoveFromRanking}
-                    className={`bg-white rounded-lg p-3 border-2 ${tier.borderColor} cursor-grab transition-all duration-200 shadow-xs`}
+                    className={`rounded-lg border-2 bg-slate-700/30 p-3 ${tier.borderColor} cursor-grab shadow-xs transition-all duration-200`}
                   />
                 ))
               )}
