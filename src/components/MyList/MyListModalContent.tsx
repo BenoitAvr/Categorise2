@@ -209,11 +209,10 @@ export default function MyListModalContent({
   };
 
   return (
-    <div className="flex min-h-[500px] flex-col bg-slate-900 text-white">
+    <div className="flex min-h-full flex-col">
       {/* Header */}
-      <div className="border-b border-slate-700 bg-slate-800 p-4">
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-white">Mon Classement de Films</h2>
+      <div className="mb-6">
+        <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ListManager myList={myList} onImportList={handleImportList} />
             <button
@@ -228,7 +227,7 @@ export default function MyListModalContent({
             </button>
           </div>
         </div>
-        <p className="text-sm text-slate-300">
+        <p className="text-sm text-gray-600 dark:text-gray-400">
           {isTierListMode
             ? 'Mode Tier List - Glissez les films vers les tiers S, A, B, C, D'
             : 'Mode Classement Unique - Un seul film par position, glissez vers la dernière position pour créer de nouvelles positions'}
@@ -236,7 +235,7 @@ export default function MyListModalContent({
       </div>
 
       {/* Zone de classement */}
-      <div className="flex-1 overflow-auto p-4">
+      <div className="flex-1">
         <div className="mb-6">
           {isTierListMode ? (
             <TierListView
@@ -275,8 +274,8 @@ export default function MyListModalContent({
       </div>
 
       {/* Footer avec statistiques */}
-      <div className="border-t border-slate-700 bg-slate-800 p-4">
-        <div className="flex items-center justify-between text-sm text-slate-300">
+      <div className="mt-6 border-t border-gray-200 pt-4 dark:border-gray-700">
+        <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
           <span>
             {rankedArticles.length} film{rankedArticles.length > 1 ? 's' : ''} classé
             {rankedArticles.length > 1 ? 's' : ''}

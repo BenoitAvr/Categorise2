@@ -3,8 +3,9 @@
 import { useRouter, usePathname } from 'next/navigation';
 import { Session } from 'next-auth';
 import { useState, useEffect, useCallback } from 'react';
+import NavigationTab from '@/components/ui/NavigationTab';
 import { SectionContext, Section } from '@/contexts/SectionContext';
-import { getButtonClasses, theme } from '@/styles/theme';
+import { theme } from '@/styles/theme';
 import { CategoryTreeItem } from '@/types/types';
 
 interface MainLayoutProps {
@@ -73,24 +74,30 @@ export default function MainLayout({ children }: MainLayoutProps) {
           <div className="mx-auto max-w-7xl p-4">
             <div className={theme.components.tabs.container}>
               <div className="flex gap-2">
-                <button
+                <NavigationTab
+                  id="apprendre"
+                  label="📚 Apprendre"
+                  isActive={activeSection === 'apprendre'}
                   onClick={() => handleSectionChange('apprendre')}
-                  className={getButtonClasses('apprendre', activeSection === 'apprendre')}
-                >
-                  📚 Apprendre
-                </button>
-                <button
+                  variant="section"
+                  section="apprendre"
+                />
+                <NavigationTab
+                  id="classement"
+                  label="🏆 Classement"
+                  isActive={activeSection === 'classement'}
                   onClick={() => handleSectionChange('classement')}
-                  className={getButtonClasses('classement', activeSection === 'classement')}
-                >
-                  🏆 Classement
-                </button>
-                <button
+                  variant="section"
+                  section="classement"
+                />
+                <NavigationTab
+                  id="forum"
+                  label="💬 Forum"
+                  isActive={activeSection === 'forum'}
                   onClick={() => handleSectionChange('forum')}
-                  className={getButtonClasses('forum', activeSection === 'forum')}
-                >
-                  � Forum
-                </button>
+                  variant="section"
+                  section="forum"
+                />
               </div>
             </div>
           </div>
