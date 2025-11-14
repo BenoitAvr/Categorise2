@@ -1,20 +1,18 @@
-import { signUp } from "@/lib/actions";
-import { Button } from "@/ui/button";
-import { Input } from "@/ui/input";
-import { redirect } from "next/navigation";
-import Link from "next/link";
-import { GoogleSignIn } from "@/components/google-sign-in";
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { GoogleSignIn } from '@/components/session/google-sign-in';
+import { signUp } from '@/lib/actions';
 import { getSession } from '@/lib/session';
-
+import { Input } from '@/ui/input';
+import { Button } from '@/ui/button';
 
 const Page = async () => {
-
   const session = await getSession();
-  if (session) redirect("/");
+  if (session) redirect('/');
 
   return (
-    <div className="w-full max-w-sm mx-auto space-y-6">
-      <h1 className="text-2xl font-bold text-center mb-6">Create Account</h1>
+    <div className="mx-auto w-full max-w-sm space-y-6">
+      <h1 className="mb-6 text-center text-2xl font-bold">Create Account</h1>
 
       <GoogleSignIn />
 
@@ -23,9 +21,7 @@ const Page = async () => {
           <span className="w-full border-t" />
         </div>
         <div className="relative flex justify-center text-sm">
-          <span className="bg-background px-2 text-muted-foreground">
-            Or continue with email
-          </span>
+          <span className="bg-background text-muted-foreground px-2">Or continue with email</span>
         </div>
       </div>
 
@@ -33,20 +29,14 @@ const Page = async () => {
       <form
         className="space-y-4"
         action={async (formData) => {
-          "use server";
+          'use server';
           const res = await signUp(formData);
           if (res.success) {
-            redirect("/sign-in");
+            redirect('/sign-in');
           }
         }}
       >
-        <Input
-          name="email"
-          placeholder="Email"
-          type="email"
-          required
-          autoComplete="email"
-        />
+        <Input name="email" placeholder="Email" type="email" required autoComplete="email" />
         <Input
           name="password"
           placeholder="Password"

@@ -1,19 +1,19 @@
-import { signIn } from "@/auth";
-import { GoogleSignIn } from "@/components/google-sign-in";
-import { Button } from "@/ui/button";
-import { Input } from "@/ui/input";
-import { executeAction } from "@/lib/executeAction";
-import Link from "next/link";
-import { redirect } from "next/navigation";
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { signIn } from '@/auth';
+import { GoogleSignIn } from '@/components/session/google-sign-in';
+import { executeAction } from '@/lib/executeAction';
 import { getSession } from '@/lib/session';
+import { Input } from '@/ui/input';
+import { Button } from '@/ui/button';
 
 const Page = async () => {
   const session = await getSession();
-  if (session) redirect("/");
+  if (session) redirect('/');
 
   return (
-    <div className="w-full max-w-sm mx-auto space-y-6">
-      <h1 className="text-2xl font-bold text-center mb-6">Sign In</h1>
+    <div className="mx-auto w-full max-w-sm space-y-6">
+      <h1 className="mb-6 text-center text-2xl font-bold">Sign In</h1>
 
       <GoogleSignIn />
       <div className="relative">
@@ -21,9 +21,7 @@ const Page = async () => {
           <span className="w-full border-t" />
         </div>
         <div className="relative flex justify-center text-sm">
-          <span className="bg-background px-2 text-muted-foreground">
-            Or continue with email
-          </span>
+          <span className="bg-background text-muted-foreground px-2">Or continue with email</span>
         </div>
       </div>
 
@@ -31,21 +29,15 @@ const Page = async () => {
       <form
         className="space-y-4"
         action={async (formData) => {
-          "use server";
+          'use server';
           await executeAction({
             actionFn: async () => {
-              await signIn("credentials", formData);
+              await signIn('credentials', formData);
             },
           });
         }}
       >
-        <Input
-          name="email"
-          placeholder="Email"
-          type="email"
-          required
-          autoComplete="email"
-        />
+        <Input name="email" placeholder="Email" type="email" required autoComplete="email" />
         <Input
           name="password"
           placeholder="Password"

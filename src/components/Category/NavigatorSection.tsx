@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
+import React, { useState, useEffect, useCallback } from 'react';
 import { ARTICLE_TYPES, ContentSection } from '@/types/types';
 
 interface NavigatorSectionProps {

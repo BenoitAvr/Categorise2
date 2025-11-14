@@ -1,13 +1,13 @@
 'use client';
 
-import { useActionState } from 'react';
-import { useFormStatus } from 'react-dom';
-import { createArticle, type ActionState } from '@/lib/article.server';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useActionState } from 'react';
 import { useEffect, useState } from 'react';
-import { ARTICLE_TYPES, ContentSection } from '@/types/types';
-import LexicalEditor from '@/components/LexicalEditor';
+import { useFormStatus } from 'react-dom';
+import LexicalEditor from '@/components/article/lexical/LexicalEditor';
 import { useLexicalEditor } from '@/hooks/useLexicalEditor';
+import { createArticle, type ActionState } from '@/lib/article.server';
+import { ARTICLE_TYPES, ContentSection } from '@/types/types';
 
 const initialState: ActionState = {
   success: false,
@@ -22,7 +22,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:bg-blue-300"
+      className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:bg-blue-300"
     >
       {pending ? 'Création...' : "Créer l'article"}
     </button>
@@ -34,8 +34,10 @@ interface ArticleCreationFormProps {
   categorySlug: string; // Ajout pour la redirection
 }
 
-
-export default function ArticleCreationForm({ categoryId, categorySlug }: ArticleCreationFormProps) {
+export default function ArticleCreationForm({
+  categoryId,
+  categorySlug,
+}: ArticleCreationFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [state, formAction] = useActionState(createArticle, initialState);
@@ -70,9 +72,11 @@ export default function ArticleCreationForm({ categoryId, categorySlug }: Articl
   };
 
   return (
-    <form action={formAction} className="space-y-6 max-w-2xl mx-auto">
+    <form action={formAction} className="mx-auto max-w-2xl space-y-6">
       {state.message && (
-        <div className={`p-4 ${state.success ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'} border-l-4 border-current`}>
+        <div
+          className={`p-4 ${state.success ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'} border-l-4 border-current`}
+        >
           {state.message}
         </div>
       )}
@@ -87,7 +91,7 @@ export default function ArticleCreationForm({ categoryId, categorySlug }: Articl
             name="type"
             value={selectedType}
             onChange={handleTypeChange}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-hidden"
             required
           >
             <option value="">Sélectionnez un type</option>
@@ -114,7 +118,7 @@ export default function ArticleCreationForm({ categoryId, categorySlug }: Articl
               type="text"
               id="title"
               name="title"
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-hidden"
               required
               placeholder="Entrez le titre de votre article"
             />
@@ -133,7 +137,7 @@ export default function ArticleCreationForm({ categoryId, categorySlug }: Articl
             <select
               id="level"
               name="level"
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-hidden"
             >
               <option value="">Sélectionner un niveau (optionnel)</option>
               <option value="BEGINNER">Débutant</option>
@@ -156,7 +160,7 @@ export default function ArticleCreationForm({ categoryId, categorySlug }: Articl
               type="url"
               id="imageUrl"
               name="imageUrl"
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-hidden"
               placeholder="https://exemple.com/image.jpg"
             />
             {state.errors?.imageUrl && (
@@ -188,7 +192,7 @@ export default function ArticleCreationForm({ categoryId, categorySlug }: Articl
           <button
             type="button"
             onClick={() => router.push(`/categories/${encodeURIComponent(categorySlug)}`)}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
+            className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
           >
             Annuler
           </button>

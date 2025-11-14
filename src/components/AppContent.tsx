@@ -3,7 +3,7 @@ import { cache } from 'react';
 import { getCategories } from '@/lib/categories';
 import { getCardClasses, theme } from '@/styles/theme';
 import Navbar from '@/ui/navbar';
-import CategoryActions from './Category/CategoryActions';
+import CategoryActions from './category/CategoryActions';
 import MainLayout from './MainLayout';
 
 // Cache pour les catégories

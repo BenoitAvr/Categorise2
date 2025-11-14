@@ -27,6 +27,11 @@ export const theme = {
       accent: 'border-emerald-500/30',
     },
 
+    button: {
+      primary: 'from-blue-500 to-cyan-500',
+      secondary: 'from-emerald-500 to-teal-500',
+    },
+
     // Couleurs d'accentuation par section
     accent: {
       apprendre: {

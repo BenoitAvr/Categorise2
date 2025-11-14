@@ -4,7 +4,7 @@ import '../utils/globals.css';
 import AppContent from '@/components/AppContent';
 import { getSession } from '@/lib/session';
 import { theme } from '@/styles/theme';
-import SessionProviderWrapper from '../components/sessionWrapper';
+import SessionProviderWrapper from '../components/session/sessionWrapper';
 
 const inter = Inter({ subsets: ['latin'] });
 

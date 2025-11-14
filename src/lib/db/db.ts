@@ -3,7 +3,7 @@ import { PrismaClient } from '@prisma/client';
 
 // Déclare la variable globale pour la compatibilité avec TypeScript
 declare global {
-  // eslint-disable-next-line no-var
+   
   var prisma: PrismaClient | undefined;
 }
 

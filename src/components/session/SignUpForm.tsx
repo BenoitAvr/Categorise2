@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
 import { signIn } from 'next-auth/react';
+import { useState } from 'react';
 
 export default function FormulaireInscription() {
     const [formData, setFormData] = useState({

@@ -1,12 +1,11 @@
 'use client';
 
-import { useRouter, usePathname } from 'next/navigation';
 import { Session } from 'next-auth';
-import { useState, useEffect, useCallback } from 'react';
-import NavigationTab from '@/components/ui/NavigationTab';
-import { SectionContext, Section } from '@/contexts/SectionContext';
+import { SectionContext } from '@/contexts/SectionContext';
+import { useSectionNavigation } from '@/hooks/useSectionNavigation';
 import { theme } from '@/styles/theme';
 import { CategoryTreeItem } from '@/types/types';
+import NavigationTab from '@/ui/tab/NavigationTab';
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -15,55 +14,7 @@ interface MainLayoutProps {
 }
 
 export default function MainLayout({ children }: MainLayoutProps) {
-  const router = useRouter();
-  const pathname = usePathname();
-
-  // Détecter la section active basée sur l'URL
-  const getCurrentSection = useCallback((): Section => {
-    if (pathname.includes('/apprentissage') || pathname.includes('/apprendre')) {
-      return 'apprendre';
-    } else if (pathname.includes('/classement')) {
-      return 'classement';
-    } else if (pathname.includes('/forum')) {
-      return 'forum';
-    }
-    return 'apprendre'; // section par défaut
-  }, [pathname]);
-
-  const [activeSection, setActiveSection] = useState<Section>('apprendre');
-
-  // Synchroniser avec l'URL
-  useEffect(() => {
-    const currentSection = getCurrentSection();
-    setActiveSection(currentSection);
-  }, [getCurrentSection]);
-
-  const handleSectionChange = (section: Section): void => {
-    setActiveSection(section);
-
-    // Vérifier si on est dans une URL de catégorie (/categories/slug/...)
-    const categoryMatch = pathname.match(/^\/categories\/([^\/]+)\//);
-
-    if (categoryMatch) {
-      // On est dans une catégorie, on garde le même chemin mais change la section
-      const categorySlug = categoryMatch[1];
-      const sectionPath = section === 'apprendre' ? 'apprentissage' : section;
-      router.push(`/categories/${categorySlug}/${sectionPath}`);
-    } else {
-      // Navigation vers les pages principales
-      switch (section) {
-        case 'apprendre':
-          router.push('/apprendre');
-          break;
-        case 'classement':
-          router.push('/classement');
-          break;
-        case 'forum':
-          router.push('/forum');
-          break;
-      }
-    }
-  };
+  const { activeSection, navigateToSection } = useSectionNavigation();
   return (
     <SectionContext.Provider value={{ activeSection }}>
       <div className={`min-h-screen ${theme.colors.background.primary}`}>
@@ -75,28 +26,22 @@ export default function MainLayout({ children }: MainLayoutProps) {
             <div className={theme.components.tabs.container}>
               <div className="flex gap-2">
                 <NavigationTab
-                  id="apprendre"
                   label="📚 Apprendre"
-                  isActive={activeSection === 'apprendre'}
-                  onClick={() => handleSectionChange('apprendre')}
-                  variant="section"
                   section="apprendre"
+                  isActive={activeSection === 'apprendre'}
+                  onClick={() => navigateToSection('apprendre')}
                 />
                 <NavigationTab
-                  id="classement"
                   label="🏆 Classement"
-                  isActive={activeSection === 'classement'}
-                  onClick={() => handleSectionChange('classement')}
-                  variant="section"
                   section="classement"
+                  isActive={activeSection === 'classement'}
+                  onClick={() => navigateToSection('classement')}
                 />
                 <NavigationTab
-                  id="forum"
                   label="💬 Forum"
-                  isActive={activeSection === 'forum'}
-                  onClick={() => handleSectionChange('forum')}
-                  variant="section"
                   section="forum"
+                  isActive={activeSection === 'forum'}
+                  onClick={() => navigateToSection('forum')}
                 />
               </div>
             </div>

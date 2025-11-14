@@ -1,8 +1,8 @@
 'use client';
 
+import { ChevronUp, ChevronDown, Trophy, BookOpen, Eye, MessageCircle } from 'lucide-react'; // Importe tous les icônes nécessaires ici
 import * as React from 'react';
 import { Suspense, useState } from 'react';
-import { ChevronUp, ChevronDown, Trophy, BookOpen, Eye, MessageCircle } from 'lucide-react'; // Importe tous les icônes nécessaires ici
 
 interface ExpandableCardProps {
   title: string;

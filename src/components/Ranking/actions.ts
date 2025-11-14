@@ -1,9 +1,9 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
+import { auth } from "@/auth"
 import { likeArticle, NoteArticle } from '@/lib/articles';
 import { ReOrderMyList, AddOrRemoveToMyList } from '@/lib/myList';
-import { auth } from "@/auth"
-import { revalidatePath } from 'next/cache';
 
 export async function handleLike(articleId: string, liked: boolean) {
   const session = await auth()

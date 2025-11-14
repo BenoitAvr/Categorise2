@@ -1,6 +1,6 @@
 // hooks/useLexicalEditor.ts
-import { useCallback, useState } from 'react';
 import { EditorState, LexicalEditor } from 'lexical';
+import { useCallback, useState } from 'react';
 
 export interface UseLexicalEditorReturn {
     editorState: EditorState | null;

@@ -3,7 +3,7 @@
 import type { SerializedLexicalNode } from 'lexical';
 import Link from 'next/link';
 import React from 'react';
-import LexicalViewer from '@/components/LexicalViewer';
+import LexicalViewer from '@/components/article/lexical/LexicalViewer';
 import { getDiscussionWithComments } from '@/lib/articles';
 import CommentForm from './CommentForm';
 import CommentThread from './CommentThread';

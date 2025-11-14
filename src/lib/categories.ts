@@ -1,10 +1,10 @@
 'use server';
 
-import prisma from './db/db';
 
 import { unstable_cache, revalidatePath } from 'next/cache';
 import { Category, CategoryTreeItem } from '@/types/types';
 import { slugify } from '@/utils/slugify';
+import prisma from './db/db';
 
 // Cache optimisé pour les catégories avec typage strict
 const getCachedCategories = unstable_cache(

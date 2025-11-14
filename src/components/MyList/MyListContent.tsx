@@ -1,5 +1,6 @@
-// components/MyListModalContent.tsx
+// components/MyListContent.tsx
 import React, { useState, useEffect, useRef } from 'react';
+import { ReorderMyList } from '@/components/ranking/actions';
 import { getAccentClasses } from '@/styles/theme';
 import { articleClassementInMyList } from '@/types/types';
 import { ListManager } from './ListManager';
@@ -7,18 +8,20 @@ import { TierListView } from './TierListView';
 import { UniqueRankingView } from './UniqueRankingView';
 import { UnrankedSection } from './UnrankedSection';
 
-interface MyListModalContentProps {
+interface MyListContentProps {
   myList: articleClassementInMyList[];
-  onReorderMyList: (newmyList: articleClassementInMyList[]) => void;
-  onSaveMyList: (myList: articleClassementInMyList[]) => void;
+  categorySlug: string;
+  isAuthenticated: boolean;
+  onUpdateMyList: (newmyList: articleClassementInMyList[]) => void;
   onClose?: () => void;
 }
 
-export default function MyListModalContent({
+export default function MyListContent({
   myList,
-  onReorderMyList,
-  onSaveMyList,
-}: MyListModalContentProps) {
+  categorySlug,
+  isAuthenticated,
+  onUpdateMyList,
+}: MyListContentProps) {
   const [draggedItem, setDraggedItem] = useState<articleClassementInMyList | null>(null);
   const [draggedFromUnranked, setDraggedFromUnranked] = useState<boolean>(false);
   const [maxRank, setMaxRank] = useState<number>(3);
@@ -51,17 +54,36 @@ export default function MyListModalContent({
     }
   }, [myList, rankedArticles, isTierListMode]);
 
-  const handleReorder = (updatedList: articleClassementInMyList[]) => {
-    isModifiedRef.current = true;
-    onReorderMyList(updatedList);
+  const handleReorder = async (updatedList: articleClassementInMyList[]) => {
+    const previousMyList = [...myList];
+
+    // Mise à jour immédiate de la liste locale
+    onUpdateMyList(updatedList);
     latestmyListRef.current = updatedList;
-    if (saveTimeout.current) clearTimeout(saveTimeout.current);
-    saveTimeout.current = setTimeout(() => {
-      if (isModifiedRef.current) {
-        onSaveMyList(latestmyListRef.current);
-        isModifiedRef.current = false;
-      }
-    }, 5000);
+    isModifiedRef.current = true;
+
+    // Sauvegarde côté serveur si authentifié
+    if (isAuthenticated) {
+      const classementids = updatedList.map((article: articleClassementInMyList) => article.id);
+
+      if (saveTimeout.current) clearTimeout(saveTimeout.current);
+      saveTimeout.current = setTimeout(async () => {
+        if (isModifiedRef.current) {
+          try {
+            const result = await ReorderMyList(classementids, categorySlug);
+            if (!result.success) {
+              // En cas d'échec, restaurer l'état précédent
+              onUpdateMyList(previousMyList);
+              console.error('Échec de la mise à jour du classement côté serveur.');
+            }
+            isModifiedRef.current = false;
+          } catch (error) {
+            console.error('Erreur lors de la sauvegarde:', error);
+            onUpdateMyList(previousMyList);
+          }
+        }
+      }, 2000); // Délai de sauvegarde réduit à 2 secondes
+    }
   };
 
   const handleDragStart = (

@@ -1,6 +1,6 @@
 "use client";
-import { Button } from "@/ui/button";
 import { signOut } from "next-auth/react";
+import { Button } from "@/ui/button";
 
 const SignOut = () => {
   const handleSignOut = async () => {

@@ -1,19 +1,17 @@
 // components/ToolbarPlugin.tsx
 'use client';
 
-import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 import {
-    FORMAT_TEXT_COMMAND,
-    $getSelection,
-    $isRangeSelection,
-    UNDO_COMMAND,
-    REDO_COMMAND,
-    $createParagraphNode,
-} from 'lexical';
+    TOGGLE_LINK_COMMAND,
+} from '@lexical/link';
 import {
     INSERT_UNORDERED_LIST_COMMAND,
     INSERT_ORDERED_LIST_COMMAND,
 } from '@lexical/list';
+import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
+import {
+    INSERT_HORIZONTAL_RULE_COMMAND,
+} from '@lexical/react/LexicalHorizontalRuleNode';
 import {
     $createQuoteNode,
     $createHeadingNode,
@@ -22,12 +20,13 @@ import {
     $setBlocksType,
 } from '@lexical/selection';
 import {
-    TOGGLE_LINK_COMMAND,
-} from '@lexical/link';
-import {
-    INSERT_HORIZONTAL_RULE_COMMAND,
-} from '@lexical/react/LexicalHorizontalRuleNode';
-
+    FORMAT_TEXT_COMMAND,
+    $getSelection,
+    $isRangeSelection,
+    UNDO_COMMAND,
+    REDO_COMMAND,
+    $createParagraphNode,
+} from 'lexical';
 import {
     BoldIcon,
     ItalicIcon,

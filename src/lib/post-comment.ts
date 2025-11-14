@@ -1,9 +1,9 @@
 // src/lib/post-comment.ts
 'use server';
 
-import prisma from './db/db';
 import { revalidatePath } from 'next/cache';
 import { auth } from '@/auth';
+import prisma from './db/db';
 
 export async function postComment(formData: FormData) {
     const content = formData.get('content')?.toString() || '';

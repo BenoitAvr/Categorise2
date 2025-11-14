@@ -1,11 +1,11 @@
-import { v4 as uuid } from "uuid";
-import { encode as defaultEncode } from "next-auth/jwt";
 
-import db from "@/lib/db/db";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import NextAuth from "next-auth";
+import { encode as defaultEncode } from "next-auth/jwt";
 import Credentials from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
+import { v4 as uuid } from "uuid";
+import db from "@/lib/db/db";
 import { schema } from "@/lib/schema";
 
 const adapter = PrismaAdapter(db);

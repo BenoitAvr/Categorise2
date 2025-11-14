@@ -2,8 +2,8 @@
 'use client';
 
 import { useState } from 'react';
-import CommentForm from './CommentForm';
 import { Comment } from '@/types/types';
+import CommentForm from './CommentForm';
 
 interface CommentThreadProps {
     comment: Comment;

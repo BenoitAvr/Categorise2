@@ -1,10 +1,10 @@
-import base from './base.mjs'
 import js from '@eslint/js'
-import globals from 'globals'
+import { globalIgnores } from 'eslint/config'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
+import globals from 'globals'
 import tseslint from 'typescript-eslint'
-import { globalIgnores } from 'eslint/config'
+import base from './base.mjs'
 
 export default tseslint.config([
   globalIgnores(['dist']),

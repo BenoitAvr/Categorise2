@@ -2,13 +2,12 @@
 
 // app/categories/[slug]/classement/ClientOfficialClassement.tsx
 import { Users, Eye } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import MyListModalContent from '@/components/MyList/MyListModalContent';
-import { ReorderMyList } from '@/components/Ranking/actions';
-import ArticleClassementCard from '@/components/Ranking/articleClassementCard';
-import NavigationTab from '@/components/ui/NavigationTab';
+import { useState } from 'react';
+import MyListContent from '@/components/myList/MyListContent';
+import ArticleClassementCard from '@/components/ranking/articleClassementCard';
 import { theme } from '@/styles/theme';
 import { articleClassement, articleClassementInMyList } from '@/types/types';
+import SimpleTab from '@/ui/tab/SimpleTab';
 
 interface ClassementClientPageProps {
   OfficialClassement: articleClassement[];
@@ -31,32 +30,6 @@ export default function PageClassementContent({
   const [isAuthenticated] = useState<boolean>(initialIsAuthenticated);
   const [activeTab, setActiveTab] = useState<'official' | 'mylist'>('official');
 
-  useEffect(() => {
-    if (ratingSource !== initialRatingSource) {
-      console.log(
-        `[Client] Rating source changed to: ${ratingSource}. Page reload might be needed.`,
-      );
-    }
-  }, [ratingSource, categorySlug, initialRatingSource]);
-
-  const handleReorderMyList = async (newmyList: articleClassement[]) => {
-    const previousMyList = [...myList];
-    setMyList(newmyList);
-
-    if (isAuthenticated) {
-      const classementids = newmyList.map((article: articleClassement) => article.id);
-      const result = await ReorderMyList(classementids, categorySlug);
-      if (!result.success) {
-        setMyList(previousMyList);
-        console.error('Échec de la mise à jour du classement côté serveur.');
-      }
-    }
-  };
-
-  const handleShowMyList = () => {
-    setActiveTab('mylist');
-  };
-
   return (
     <div className={`min-h-screen ${theme.colors.background.primary}`}>
       {/* Navigation Tabs */}
@@ -66,43 +39,37 @@ export default function PageClassementContent({
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:gap-0">
             <div className="flex gap-2">
-              <NavigationTab
+              <SimpleTab
                 id="official"
                 label="Classement officiel"
                 icon={Eye}
                 isActive={activeTab === 'official'}
-                onClick={(id: string) => setActiveTab(id as 'official' | 'mylist')}
-                section="classement"
+                onActivate={() => setActiveTab('official')}
               />
               {myList.length > 0 && (
-                <NavigationTab
+                <SimpleTab
                   id="mylist"
                   label={`Mon classement (${myList.length})`}
                   icon={Users}
                   isActive={activeTab === 'mylist'}
-                  onClick={(id: string) => setActiveTab(id as 'official' | 'mylist')}
-                  section="classement"
+                  onActivate={() => setActiveTab('mylist')}
                 />
               )}
             </div>
 
             {/* Sélecteur de source de notation */}
             <div className="flex gap-2">
-              <NavigationTab
+              <SimpleTab
                 id="categorise"
                 label="Catégorisé"
                 isActive={ratingSource === 'categorise'}
-                onClick={() => setRatingSource('categorise')}
-                variant="compact"
-                section="classement"
+                onActivate={() => setRatingSource('categorise')}
               />
-              <NavigationTab
+              <SimpleTab
                 id="imdb"
                 label="IMDB"
                 isActive={ratingSource === 'imdb'}
-                onClick={() => setRatingSource('imdb')}
-                variant="compact"
-                section="classement"
+                onActivate={() => setRatingSource('imdb')}
               />
             </div>
           </div>
@@ -120,7 +87,7 @@ export default function PageClassementContent({
                     key={articleOfficialClassement.id}
                     articleOfficialClassement={articleOfficialClassement}
                     ratingSource={ratingSource}
-                    onShowMyList={handleShowMyList}
+                    onShowMyList={() => setActiveTab('mylist')}
                     IsInMyList={myList.some(
                       (f: articleClassement) => f.id === articleOfficialClassement.id,
                     )}
@@ -143,10 +110,11 @@ export default function PageClassementContent({
                 {myList.length} élément{myList.length > 1 ? 's' : ''} dans votre liste
               </div>
             </div>
-            <MyListModalContent
+            <MyListContent
               myList={myList}
-              onReorderMyList={handleReorderMyList}
-              onSaveMyList={handleReorderMyList}
+              categorySlug={categorySlug}
+              isAuthenticated={isAuthenticated}
+              onUpdateMyList={setMyList}
             />
           </div>
         )}
